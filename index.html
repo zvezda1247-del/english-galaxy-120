@@ -1,403 +1,319 @@
-<!DOCTYPE html>
+index_html = r'''<!DOCTYPE html>
 <html lang="ru">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>English Galaxy · Все 120 уроков</title>
+  <title>English Galaxy · 120 уроков</title>
   <style>
     :root {
-      --bg: #f5f0ea;
-      --surface: #fcfaf7;
-      --surface-soft: #f3eee8;
-      --text: #1c1918;
-      --muted: #6c625e;
-      --line: rgba(28, 25, 24, 0.08);
-      --rose: #e3b9be;
-      --rose-strong: #96495a;
-      --sage: #c5d9ce;
-      --sage-strong: #2d6a4f;
-      --lav: #cbc5df;
-      --peach: #ebd0be;
-      --sky: #d5dfe6;
-      --shadow: 0 12px 32px rgba(28, 25, 24, 0.05);
-      --radius: 28px;
+      --outer: #ece8e4;
+      --aura-a: #e8c5d0;
+      --aura-b: #cfe3d8;
+      --aura-c: #d8d0ec;
+      --sheet: #faf8f5;
+      --card: #ffffff;
+      --ink: #232428;
+      --muted: #6b6e76;
+      --accent: #b86b77;
+      --accent-soft: rgba(184, 107, 119, 0.14);
+      --line: rgba(35, 36, 40, 0.09);
+      --ok-bg: #dceee3;
+      --ok-ink: #1d5236;
+      --glow: rgba(184, 107, 119, 0.34);
     }
-
-    body.dark {
-      --bg: #171416;
-      --surface: #221d20;
-      --surface-soft: #2b2529;
-      --text: #f4ece8;
-      --muted: #b8acb0;
-      --line: rgba(255, 255, 255, 0.11);
-      --rose: #6d444f;
-      --rose-strong: #efb8c3;
-      --sage: #314f43;
-      --sage-strong: #a7d9be;
-      --lav: #443b59;
-      --peach: #5e4236;
-      --sky: #334554;
-      --shadow: 0 14px 34px rgba(0, 0, 0, 0.35);
+    html[data-theme="dark"] {
+      --outer: #141519;
+      --aura-a: #5a3d4c;
+      --aura-b: #324a44;
+      --aura-c: #463d5c;
+      --sheet: #1d1f25;
+      --card: #252830;
+      --ink: #ececef;
+      --muted: #9da2b0;
+      --accent: #d99ba6;
+      --accent-soft: rgba(217, 155, 166, 0.18);
+      --line: rgba(236, 236, 239, 0.12);
+      --ok-bg: #234334;
+      --ok-ink: #bfead1;
+      --glow: rgba(217, 155, 166, 0.36);
     }
-
     * { box-sizing: border-box; }
     body {
       margin: 0;
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
-      background: var(--bg);
-      color: var(--text);
-      line-height: 1.5;
-      padding: 24px 18px 68px;
-      transition: background 0.25s ease, color 0.25s ease;
+      font-family: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+      color: var(--ink);
+      background:
+        radial-gradient(circle at 12% 20%, var(--aura-a), transparent 45%),
+        radial-gradient(circle at 88% 30%, var(--aura-c), transparent 44%),
+        radial-gradient(circle at 55% 92%, var(--aura-b), transparent 48%),
+        var(--outer);
+      padding: 24px 16px 72px;
+      transition: background .3s, color .25s;
     }
-
-    .wrap {
-      max-width: 1180px;
-      margin: 0 auto;
-      display: grid;
-      gap: 18px;
-    }
-
-    .card {
-      background: var(--surface);
-      border: 1px solid var(--line);
-      border-radius: var(--radius);
-      padding: 24px 26px;
-      box-shadow: var(--shadow);
-    }
-
+    .page { max-width: 1100px; margin: 0 auto; display: grid; gap: 18px; }
     .topbar {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 14px;
-      flex-wrap: wrap;
-      padding: 16px 24px;
+      background: color-mix(in srgb, var(--sheet) 92%, transparent);
+      backdrop-filter: blur(10px);
+      border-radius: 26px; padding: 18px 22px;
+      display: flex; flex-wrap: wrap; gap: 12px; justify-content: space-between; align-items: center;
+      box-shadow: 0 18px 45px rgba(0,0,0,.08);
     }
-
-    .brand { font-size: 19px; font-weight: 800; letter-spacing: -0.02em; }
+    html[data-theme="dark"] .topbar { box-shadow: 0 20px 50px rgba(0,0,0,.35); }
+    .brand-title { font-weight: 850; font-size: 21px; letter-spacing: -.02em; }
+    .brand-sub { font-size: 13px; color: var(--muted); }
     .controls { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
+    .pill {
+      border: 1px solid var(--line); background: var(--card); color: var(--ink);
+      padding: 8px 14px; border-radius: 999px; font-size: 13px; font-weight: 700; cursor: pointer;
+      text-decoration: none; display: inline-flex; align-items: center; gap: 6px;
+    }
+    .pill.active { background: var(--accent); color: #fff; border-color: var(--accent); }
+    html[data-theme="dark"] .pill.active { color: #17181c; }
 
-    .btn {
-      border: 1px solid var(--line);
-      background: var(--surface-soft);
-      color: var(--text);
-      border-radius: 999px;
-      padding: 9px 16px;
-      font-size: 13px;
-      font-weight: 600;
-      cursor: pointer;
-      text-decoration: none;
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
+    .sheet {
+      background: var(--sheet); border-radius: 28px; padding: 22px;
+      box-shadow: 0 18px 45px rgba(0,0,0,.07);
     }
+    html[data-theme="dark"] .sheet { box-shadow: 0 22px 55px rgba(0,0,0,.34); }
+    .stats-row { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; justify-content: space-between; margin-bottom: 14px; }
+    .progress-wrap { flex: 1 1 260px; height: 10px; border-radius: 999px; background: var(--line); overflow: hidden; }
+    .progress-fill { height: 100%; width: 0%; background: var(--accent); transition: width .3s; }
 
-    .hero {
-      display: grid;
-      grid-template-columns: 300px 1fr;
-      gap: 18px;
-      padding: 18px;
+    .toolbar { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin-bottom: 16px; }
+    .search-in {
+      flex: 1 1 220px; padding: 9px 14px; border-radius: 999px;
+      border: 1px solid var(--line); background: var(--card); color: var(--ink); font-size: 13.5px; outline: none;
     }
-    @media (max-width: 820px) { .hero { grid-template-columns: 1fr; } }
-
-    .hero-left {
-      background: var(--rose);
-      border-radius: 22px;
-      padding: 26px 24px;
-      display: flex;
-      flex-direction: column;
-      justify-content: center;
-    }
-    .hero-left .big { font-size: 46px; font-weight: 900; line-height: 1.02; letter-spacing: -0.03em; }
-    .hero-left .sub { font-weight: 800; margin-top: 8px; font-size: 15px; }
-    .hero-left p { margin: 8px 0 0; font-size: 13.5px; opacity: 0.88; }
-
-    .hero-right {
-      background: var(--lav);
-      border-radius: 22px;
-      padding: 26px 28px;
-      display: flex;
-      flex-direction: column;
-      justify-content: center;
-      gap: 12px;
-    }
-    .hero-title { font-size: 26px; font-weight: 850; letter-spacing: -0.02em; margin: 0; }
-    .progress-bar {
-      width: 100%;
-      height: 10px;
-      background: rgba(255,255,255,0.6);
-      border-radius: 999px;
-      overflow: hidden;
-    }
-    body.dark .progress-bar { background: rgba(0,0,0,0.3); }
-    .progress-fill {
-      height: 100%;
-      width: 0.83%;
-      background: var(--rose-strong);
-      border-radius: 999px;
-    }
-
-    .filters {
-      display: flex;
-      gap: 8px;
-      flex-wrap: wrap;
-      margin-bottom: 18px;
-    }
-    .filter-chip {
-      border: 1px solid var(--line);
-      background: var(--surface-soft);
-      color: var(--text);
-      padding: 8px 16px;
-      border-radius: 999px;
-      font-size: 13px;
-      font-weight: 700;
-      cursor: pointer;
-    }
-    .filter-chip.active {
-      background: var(--rose-strong);
-      color: #fff;
-      border-color: transparent;
-    }
-    body.dark .filter-chip.active { color: #1a1315; }
+    .search-in:focus { border-color: var(--accent); }
 
     .grid {
       display: grid;
-      grid-template-columns: repeat(4, minmax(0, 1fr));
-      gap: 14px;
+      grid-template-columns: repeat(auto-fill, minmax(128px, 1fr));
+      gap: 10px;
     }
-    @media (max-width: 1020px) { .grid { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
-    @media (max-width: 720px) { .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
-    @media (max-width: 480px) { .grid { grid-template-columns: 1fr; } }
-
-    .tile {
+    .card {
       position: relative;
-      border-radius: 22px;
-      padding: 18px;
-      border: 1px solid var(--line);
-      display: flex;
-      flex-direction: column;
-      gap: 8px;
-      text-decoration: none;
-      color: var(--text);
-      transition: transform 0.16s ease, box-shadow 0.16s ease, opacity 0.16s ease;
+      display: flex; flex-direction: column; justify-content: space-between; gap: 6px;
+      min-height: 92px; padding: 12px; border-radius: 18px;
+      background: var(--card); border: 1.5px solid var(--line);
+      color: var(--ink); text-decoration: none;
+      transition: transform .15s, box-shadow .2s, border-color .2s;
     }
-
-    .tile.active {
-      background: var(--rose);
-      cursor: pointer;
-      box-shadow: 0 10px 24px rgba(150, 73, 90, 0.18);
+    .card:hover { transform: translateY(-2px); }
+    .card.is-locked { opacity: .55; cursor: default; }
+    .card.is-locked:hover { transform: none; }
+    .card.is-ready {
+      opacity: 1;
+      background: linear-gradient(155deg, var(--card), color-mix(in srgb, var(--accent) 18%, var(--card)));
+      border-color: var(--accent);
+      box-shadow: 0 0 0 2px var(--accent-soft), 0 10px 24px var(--glow);
     }
-    .tile.active:hover {
-      transform: translateY(-3px);
+    .card.is-done {
+      border-color: #2f855a;
+      box-shadow: 0 0 0 2px rgba(47, 133, 90, 0.22), 0 10px 22px rgba(47, 133, 90, 0.16);
     }
-
-    .tile.locked {
-      background: var(--surface-soft);
-      opacity: 0.62;
-      cursor: default;
-    }
-
-    .tile-top {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 8px;
-    }
-    .tile-num {
-      font-size: 26px;
-      font-weight: 900;
-      letter-spacing: -0.03em;
-      line-height: 1;
-    }
+    .num { font-size: 18px; font-weight: 900; letter-spacing: -.02em; }
+    .lbl { font-size: 11.5px; font-weight: 700; color: var(--muted); }
     .badge {
-      font-size: 11px;
-      font-weight: 800;
-      padding: 4px 10px;
-      border-radius: 999px;
-      white-space: nowrap;
+      align-self: flex-start; font-size: 10.5px; font-weight: 800;
+      padding: 2px 8px; border-radius: 999px; background: var(--line); color: var(--muted);
     }
-    .badge.open {
-      background: var(--rose-strong);
-      color: #fff;
-    }
-    body.dark .badge.open { color: #1a1315; }
-    .badge.soon {
-      background: rgba(28, 25, 24, 0.08);
-      color: var(--muted);
-    }
-    body.dark .badge.soon { background: rgba(255,255,255,0.1); }
+    .card.is-ready .badge { background: var(--accent); color: #fff; }
+    html[data-theme="dark"] .card.is-ready .badge { color: #17181c; }
+    .card.is-done .badge { background: var(--ok-bg); color: var(--ok-ink); }
 
-    .tile-title {
-      font-size: 14.5px;
-      font-weight: 800;
-      line-height: 1.25;
+    .hint-box {
+      margin-top: 16px; padding: 12px 14px; border-radius: 16px;
+      background: var(--card); border: 1px dashed var(--line); font-size: 12.5px; color: var(--muted);
     }
-    .tile-desc {
-      font-size: 12.5px;
-      color: var(--muted);
-      line-height: 1.35;
-    }
-    .tile.active .tile-desc {
-      color: var(--text);
-      opacity: 0.86;
-    }
-
-    .tone-1.locked { background: var(--surface-soft); }
-    .tone-sage.active { background: var(--sage); }
-    .tone-sky.active { background: var(--sky); }
-    .tone-peach.active { background: var(--peach); }
-    .tone-lav.active { background: var(--lav); }
   </style>
 </head>
 <body>
-  <div class="wrap">
-    <header class="card topbar">
-      <div class="brand">English Galaxy · 120 уроков</div>
-      <div class="controls">
-        <a class="btn" href="https://www.youtube.com/watch?v=_dVF0SXgs0w&list=PLD6SPjEPomavcRd8tXIacGaTyfS51t2V_" target="_blank" rel="noopener">▶ Плейлист</a>
-        <button class="btn" id="themeBtn">🌙 Тёмная</button>
-      </div>
-    </header>
-
-    <section class="card hero">
-      <div class="hero-left">
-        <div class="big">1 / 120</div>
-        <div class="sub">открыт первый урок</div>
-        <p>По мере добавления новых файлов плитки будут становиться активными.</p>
-      </div>
-      <div class="hero-right">
-        <h1 class="hero-title">Выбери урок</h1>
-        <div style="font-size:14px; opacity:0.88;">
-          Нажимай на активную плитку — откроется нужный урок с правилами, мемами, озвучкой и тестом.
-        </div>
-        <div class="progress-bar">
-          <div class="progress-fill" id="progressFill"></div>
-        </div>
-        <div style="font-size:12.5px; opacity:0.8;">Прогресс добавления уроков: <strong id="progressText">1 из 120</strong></div>
-      </div>
-    </section>
-
-    <section class="card">
-      <div class="filters" id="filters"></div>
-      <div class="grid" id="lessonsGrid"></div>
-    </section>
+<div class="page">
+  <div class="topbar">
+    <div>
+      <div class="brand-title">English Galaxy · 120 уроков</div>
+      <div class="brand-sub" id="statusSub">Автоопределение готовых файлов lesson-N.html</div>
+    </div>
+    <div class="controls">
+      <button class="pill" id="rescanBtn">↻ Перепроверить файлы</button>
+      <button class="pill" id="themeBtn">Тема</button>
+    </div>
   </div>
 
-  <script>
-    // Чтобы активировать новый урок:
-    // поменяй active: false на active: true и проверь ссылку href (например "lesson-2.html")
-    const blockNames = [
-      { id: "all", label: "Все 120" },
-      { id: "1-20", label: "1–20 · Старт A0" },
-      { id: "21-40", label: "21–40 · Вопросы" },
-      { id: "41-60", label: "41–60 · Прошлое" },
-      { id: "61-80", label: "61–80 · Детали" },
-      { id: "81-100", label: "81–100 · Живая речь" },
-      { id: "101-120", label: "101–120 · Финиш" }
-    ];
+  <div class="sheet">
+    <div class="stats-row">
+      <div><b id="readyCount">0</b> / 120 уроков готово · <b id="doneCount">0</b> пройдено тестов</div>
+      <div class="progress-wrap"><div class="progress-fill" id="progressFill"></div></div>
+    </div>
 
-    const topicsByBlock = {
-      "1-20": "Базовые связки, Present Simple, местоимения и первые фразы",
-      "21-40": "Вопросы, отрицания do/does, короткие ответы и бытовые темы",
-      "41-60": "Прошедшее время, планы going to и рассказы о поездках",
-      "61-80": "Сравнения, прилагательные, предлоги места и времени",
-      "81-100": "Модальные глаголы, просьбы, советы и живые диалоги",
-      "101-120": "Закрепление A1–A2, сложные связки и аудирование"
-    };
+    <div class="toolbar">
+      <button class="pill active" data-filter="all">Все 120</button>
+      <button class="pill" data-filter="ready">Готовые</button>
+      <button class="pill" data-filter="done">Пройденные</button>
+      <button class="pill" data-filter="locked">Ещё не добавлены</button>
+      <input class="search-in" id="searchIn" type="search" placeholder="Поиск по номеру урока (например: 2, 15)..." />
+    </div>
 
-    const lessons = Array.from({ length: 120 }, (_, idx) => {
-      const num = idx + 1;
-      const block =
-        num <= 20 ? "1-20" :
-        num <= 40 ? "21-40" :
-        num <= 60 ? "41-60" :
-        num <= 80 ? "61-80" :
-        num <= 100 ? "81-100" : "101-120";
+    <div class="grid" id="grid"></div>
 
-      if (num === 1) {
-        return {
-          num: 1,
-          block,
-          title: "База и первые связки",
-          desc: "Present Simple, you = ты/вы, live in, want to, like -ing и тест на 30 вопросов.",
-          active: true,
-          href: "lesson-1.html"
-        };
-      }
+    <div class="hint-box">
+      <b>Как работает автодобавление:</b> при загрузке главной страницы скрипт проверяет наличие файлов <code>lesson-1.html</code> … <code>lesson-120.html</code> (через <code>HEAD</code>/<code>GET</code>) и считывает прогресс тестов из <code>localStorage</code>. Если файл уже лежит рядом с <code>index.html</code> — плашка сама загорается и становится кликабельной.
+      <br /><b>Важно:</b> при открытии через <code>file://</code> браузер может блокировать проверку файлов — запускай через локальный сервер (например, VS Code Live Server или <code>python -m http.server</code>). Если нужно принудительно отметить урок в браузере, используй <code>localStorage.setItem('eg_manual_lessons', JSON.stringify([1,2]))</code>.
+    </div>
+  </div>
+</div>
 
-      return {
-        num,
-        block,
-        title: `Урок ${num}`,
-        desc: topicsByBlock[block],
-        active: false,
-        href: `lesson-${num}.html`
-      };
-    });
+<script>
+  const TOTAL = 120;
+  let currentFilter = 'all';
+  let searchQuery = '';
+  let lessons = Array.from({ length: TOTAL }, (_, i) => ({
+    n: i + 1,
+    href: `lesson-${i + 1}.html`,
+    exists: false,
+    score: null,
+    total: 30
+  }));
 
-    let currentBlock = "all";
+  const root = document.documentElement;
+  const savedTheme = localStorage.getItem('eg_bento_theme') || (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+  function setTheme(t){
+    root.dataset.theme = t;
+    localStorage.setItem('eg_bento_theme', t);
+    document.getElementById('themeBtn').textContent = t === 'dark' ? '☀️ Светлая' : '🌙 Тёмная';
+  }
+  setTheme(savedTheme);
+  document.getElementById('themeBtn').onclick = () => setTheme(root.dataset.theme === 'dark' ? 'light' : 'dark');
 
-    function renderFilters() {
-      const box = document.getElementById("filters");
-      box.innerHTML = blockNames.map(b =>
-        `<button class="filter-chip ${b.id === currentBlock ? "active" : ""}" onclick="setBlock('${b.id}')">${b.label}</button>`
-      ).join("");
-    }
-
-    function setBlock(id) {
-      currentBlock = id;
-      renderFilters();
-      renderLessons();
-    }
-
-    function renderLessons() {
-      const list = currentBlock === "all" ? lessons : lessons.filter(l => l.block === currentBlock);
-      const grid = document.getElementById("lessonsGrid");
-
-      grid.innerHTML = list.map(l => {
-        if (l.active) {
-          return `
-            <a class="tile active" href="${l.href}">
-              <div class="tile-top">
-                <div class="tile-num">${l.num}</div>
-                <span class="badge open">Открыт</span>
-              </div>
-              <div class="tile-title">${l.title}</div>
-              <div class="tile-desc">${l.desc}</div>
-            </a>
-          `;
+  function readQuizProgress(n) {
+    const keys = [`eg_lesson${n}_quiz_v1`, `eg_quiz_l${n}_v1`];
+    for (const k of keys) {
+      try {
+        const raw = JSON.parse(localStorage.getItem(k));
+        if (raw && Array.isArray(raw.results)) {
+          const answeredCount = raw.answered ? raw.answered.filter(Boolean).length : raw.results.length;
+          if (answeredCount > 0 || raw.finished) {
+            const score = raw.results.filter(Boolean).length;
+            return { score, total: 30, finished: Boolean(raw.finished) };
+          }
         }
-        return `
-          <div class="tile locked">
-            <div class="tile-top">
-              <div class="tile-num">${l.num}</div>
-              <span class="badge soon">Скоро</span>
-            </div>
-            <div class="tile-title">${l.title}</div>
-            <div class="tile-desc">${l.desc}</div>
-          </div>
-        `;
-      }).join("");
-
-      const activeCount = lessons.filter(l => l.active).length;
-      document.getElementById("progressFill").style.width = `${(activeCount / 120) * 100}%`;
-      document.getElementById("progressText").textContent = `${activeCount} из 120`;
+      } catch {}
     }
+    return null;
+  }
 
-    document.getElementById("themeBtn").addEventListener("click", (e) => {
-      const isDark = document.body.classList.toggle("dark");
-      e.currentTarget.textContent = isDark ? "☀️ Светлая" : "🌙 Тёмная";
-      localStorage.setItem("eg_hub_dark", isDark ? "1" : "0");
+  function getManualLessons() {
+    try {
+      const arr = JSON.parse(localStorage.getItem('eg_manual_lessons') || '[]');
+      return new Set(Array.isArray(arr) ? arr.map(Number) : []);
+    } catch { return new Set(); }
+  }
+
+  async function checkFileExists(href) {
+    if (location.protocol === 'file:') return false;
+    try {
+      let res = await fetch(href, { method: 'HEAD', cache: 'no-store' });
+      if (res.ok) return true;
+      if (res.status === 405) {
+        res = await fetch(href, { method: 'GET', cache: 'no-store' });
+        return res.ok;
+      }
+      return false;
+    } catch {
+      return false;
+    }
+  }
+
+  async function scanLessons() {
+    const manual = getManualLessons();
+    const batchSize = 20;
+    for (let start = 0; start < TOTAL; start += batchSize) {
+      const slice = lessons.slice(start, start + batchSize);
+      await Promise.all(slice.map(async (item) => {
+        const prog = readQuizProgress(item.n);
+        item.score = prog ? prog.score : null;
+        item.finished = prog ? prog.finished : false;
+        const found = await checkFileExists(item.href);
+        item.exists = found || manual.has(item.n) || prog !== null;
+      }));
+    }
+    updateStats();
+    renderGrid();
+  }
+
+  function updateStats() {
+    const ready = lessons.filter(x => x.exists).length;
+    const done = lessons.filter(x => x.finished || (x.score !== null && x.score >= 24)).length;
+    document.getElementById('readyCount').textContent = ready;
+    document.getElementById('doneCount').textContent = done;
+    document.getElementById('progressFill').style.width = `${(ready / TOTAL) * 100}%`;
+    document.getElementById('statusSub').textContent = location.protocol === 'file:'
+      ? 'Режим file:// — запусти локальный сервер для автопроверки файлов'
+      : `Автопроверка активна · найдено файлов: ${ready}`;
+  }
+
+  function renderGrid() {
+    const grid = document.getElementById('grid');
+    const q = searchQuery.trim().toLowerCase();
+    const filtered = lessons.filter(item => {
+      const isDone = item.finished || (item.score !== null && item.score >= 24);
+      if (currentFilter === 'ready' && !item.exists) return false;
+      if (currentFilter === 'done' && !isDone) return false;
+      if (currentFilter === 'locked' && item.exists) return false;
+      if (q && !String(item.n).includes(q) && !`урок ${item.n}`.includes(q)) return false;
+      return true;
     });
 
-    if (localStorage.getItem("eg_hub_dark") === "1") {
-      document.body.classList.add("dark");
-      document.getElementById("themeBtn").textContent = "☀️ Светлая";
-    }
+    grid.innerHTML = filtered.map(item => {
+      const isDone = item.finished || (item.score !== null && item.score >= 24);
+      const cls = ['card'];
+      if (isDone) cls.push('is-done');
+      else if (item.exists) cls.push('is-ready');
+      else cls.push('is-locked');
 
-    renderFilters();
-    renderLessons();
-  </script>
+      const badge = isDone
+        ? (item.score !== null ? `${item.score}/30` : 'Пройден')
+        : (item.exists ? 'Открыт' : 'Скоро');
+
+      const tag = item.exists ? 'a' : 'div';
+      const hrefAttr = item.exists ? ` href="${item.href}"` : '';
+      return `
+        <${tag} class="${cls.join(' ')}"${hrefAttr}>
+          <span class="badge">${badge}</span>
+          <div>
+            <div class="num">${String(item.n).padStart(2, '0')}</div>
+            <div class="lbl">Урок ${item.n}</div>
+          </div>
+        </${tag}>
+      `;
+    }).join('');
+  }
+
+  document.querySelectorAll('.toolbar .pill[data-filter]').forEach(btn => {
+    btn.onclick = () => {
+      document.querySelectorAll('.toolbar .pill[data-filter]').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      currentFilter = btn.dataset.filter;
+      renderGrid();
+    };
+  });
+
+  document.getElementById('searchIn').addEventListener('input', e => {
+    searchQuery = e.target.value;
+    renderGrid();
+  });
+
+  document.getElementById('rescanBtn').onclick = () => scanLessons();
+
+  renderGrid();
+  scanLessons();
+</script>
 </body>
 </html>
+'''
+
+with open("index.html", "w", encoding="utf-8") as f:
+    f.write(index_html)
+
+print("Written index.html, bytes:", len(index_html.encode("utf-8")))
