@@ -1,4 +1,4 @@
-index_html = r'''<!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="ru">
 <head>
   <meta charset="UTF-8" />
@@ -261,7 +261,7 @@ index_html = r'''<!DOCTYPE html>
       <div class="hero-left">
         <div class="big" id="heroBig">1 / 120</div>
         <div class="sub" id="heroSub">открыто уроков</div>
-        <p>Новые файлы <code>lesson-N.html</code> подхватываются автоматически.</p>
+        <p>Новые файлы lesson-N.html подхватываются автоматически.</p>
       </div>
       <div class="hero-right">
         <h1 class="hero-title">Выбери урок</h1>
@@ -282,7 +282,6 @@ index_html = r'''<!DOCTYPE html>
   </div>
 
   <script>
-    // Описания только для уже готовых уроков (остальные берут тему блока автоматически)
     const LESSON_META = {
       1: {
         title: "База и первые связки",
@@ -330,7 +329,7 @@ index_html = r'''<!DOCTYPE html>
         block,
         title: meta ? meta.title : `Урок ${num}`,
         desc: meta ? meta.desc : topicsByBlock[block],
-        active: num === 1, // обновится автопроверкой файлов lesson-N.html
+        active: Boolean(meta),
         href: `lesson-${num}.html`,
         tone: tones[idx % tones.length]
       };
@@ -377,7 +376,7 @@ index_html = r'''<!DOCTYPE html>
         const batch = lessons.slice(i, i + batchSize);
         await Promise.all(batch.map(async (l) => {
           const exists = await checkFile(l.href);
-          l.active = exists || hasQuizSave(l.num);
+          l.active = exists || Boolean(LESSON_META[l.num]) || hasQuizSave(l.num);
         }));
       }
       renderLessons();
@@ -386,14 +385,15 @@ index_html = r'''<!DOCTYPE html>
     function renderFilters() {
       const box = document.getElementById("filters");
       box.innerHTML = blockNames.map(b =>
-        `<button class="filter-chip ${b.id === currentBlock ? "active" : ""}" onclick="setBlock('${b.id}')">${b.label}</button>`
+        `<button class="filter-chip ${b.id === currentBlock ? "active" : ""}" data-block="${b.id}">${b.label}</button>`
       ).join("");
-    }
-
-    function setBlock(id) {
-      currentBlock = id;
-      renderFilters();
-      renderLessons();
+      box.querySelectorAll(".filter-chip").forEach(btn => {
+        btn.addEventListener("click", () => {
+          currentBlock = btn.dataset.block;
+          renderFilters();
+          renderLessons();
+        });
+      });
     }
 
     function renderLessons() {
@@ -449,9 +449,3 @@ index_html = r'''<!DOCTYPE html>
   </script>
 </body>
 </html>
-'''
-
-with open("index.html", "w", encoding="utf-8") as f:
-    f.write(index_html)
-
-print("Written index.html in index_3 style, bytes:", len(index_html.encode("utf-8")))
