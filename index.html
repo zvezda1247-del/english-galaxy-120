@@ -250,7 +250,7 @@
       if (ready) {
         const meta = LESSON_META[n] || {
           title: `Урок ${n} · Экспресс-курс A0`,
-          desc: 'Разбор правил, мемы, озвучка и тест.'
+          sub: 'Разбор правил, мемы, озвучка и тест.'
         };
         el.style.setProperty('--card-bg', PALETTES[(n - 1) % PALETTES.length]);
         el.href = `lesson-${n}.html`;
@@ -260,7 +260,7 @@
             <span class="badge ready">Открыт</span>
           </div>
           <div class="lesson-title">${meta.title}</div>
-          <div class="lesson-desc">${meta.desc}</div>
+          <div class="lesson-desc">${meta.sub}</div>
         `;
       } else {
         el.style.setProperty('--card-bg', 'var(--card)');
