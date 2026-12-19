@@ -1,0 +1,817 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>English Galaxy · A0 Lesson 7</title>
+  <style>
+    :root {
+      --outer: #f5ebe3;
+      --aura-a: #ecd0be;
+      --aura-b: #ddd6ef;
+      --aura-c: #d4e8df;
+      --sheet: #fcf9f6;
+      --card: #ffffff;
+      --ink: #232428;
+      --muted: #6b6e76;
+      --accent: #9c5b48;
+      --accent-soft: rgba(156, 91, 72, 0.14);
+      --line: rgba(35, 36, 40, 0.08);
+      --ok-bg: #dceee3; --ok-ink: #214e36;
+      --warn-bg: #f6e3dc; --warn-ink: #7c3b2d;
+
+      --p-core: #f5eae2;
+      --p-move: #ece7f5;
+      --p-ref: #e2f0ea;
+      --p-tone: #e6eff5;
+    }
+    html[data-topic="core"] {
+      --outer: #e6eef4;
+      --aura-a: #c6d9e8;
+      --aura-b: #d6e6df;
+      --aura-c: #e2dced;
+      --accent: #3d6b8a;
+      --accent-soft: rgba(61, 107, 138, 0.14);
+    }
+    html[data-topic="move"] {
+      --outer: #ece8f4;
+      --aura-a: #d8d0ec;
+      --aura-b: #e8d5e0;
+      --aura-c: #d6e6df;
+      --accent: #6c5a94;
+      --accent-soft: rgba(108, 90, 148, 0.14);
+    }
+    html[data-topic="ref"] {
+      --outer: #e7f0ec;
+      --aura-a: #c5dfd4;
+      --aura-b: #d5e4ec;
+      --aura-c: #ece5d8;
+      --accent: #38715c;
+      --accent-soft: rgba(56, 113, 92, 0.14);
+    }
+    html[data-topic="tone"] {
+      --outer: #f4ebe5;
+      --aura-a: #ebd0be;
+      --aura-b: #e7d8e3;
+      --aura-c: #dce8e2;
+      --accent: #9c5b48;
+      --accent-soft: rgba(156, 91, 72, 0.14);
+    }
+    html[data-theme="dark"] {
+      --outer: #141519;
+      --aura-a: #5a3d4c;
+      --aura-b: #324a44;
+      --aura-c: #463d5c;
+      --sheet: #1d1f25;
+      --card: #252830;
+      --ink: #ececef;
+      --muted: #9da2b0;
+      --accent: #d99ba6;
+      --accent-soft: rgba(217, 155, 166, 0.16);
+      --line: rgba(236, 236, 239, 0.1);
+      --ok-bg: #263d32; --ok-ink: #bfe6cf;
+      --warn-bg: #422c29; --warn-ink: #f3c6bc;
+
+      --p-core: #232c38;
+      --p-move: #21322e;
+      --p-ref: #2b2638;
+      --p-tone: #352925;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+      color: var(--ink);
+      background:
+        radial-gradient(circle at 12% 20%, var(--aura-a), transparent 45%),
+        radial-gradient(circle at 88% 30%, var(--aura-c), transparent 44%),
+        radial-gradient(circle at 55% 92%, var(--aura-b), transparent 48%),
+        var(--outer);
+      padding: 24px 16px 72px;
+      transition: background .3s, color .25s;
+    }
+    .page { max-width: 1020px; margin: 0 auto; display: grid; gap: 20px; }
+
+    .topbar {
+      background: color-mix(in srgb, var(--sheet) 92%, transparent);
+      backdrop-filter: blur(10px);
+      border-radius: 26px; padding: 18px 22px;
+      display: flex; flex-wrap: wrap; gap: 12px; justify-content: space-between; align-items: center;
+      box-shadow: 0 18px 45px rgba(0,0,0,.08);
+    }
+    html[data-theme="dark"] .topbar { box-shadow: 0 20px 50px rgba(0,0,0,.35); }
+    .brand-title { font-weight: 800; font-size: 20px; letter-spacing: -.02em; }
+    .brand-sub { font-size: 13px; color: var(--muted); }
+    .controls { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
+    .pill {
+      border: 1px solid var(--line); background: var(--card); color: var(--ink);
+      padding: 8px 14px; border-radius: 999px; font-size: 13px; font-weight: 700; cursor: pointer;
+      text-decoration: none; display: inline-flex; align-items: center; gap: 6px;
+    }
+    .pill.active { background: var(--accent); color: #fff; border-color: var(--accent); }
+    html[data-theme="dark"] .pill.active { color: #17181c; }
+
+    .sheet {
+      background: var(--sheet); border-radius: 28px; padding: 22px;
+      box-shadow: 0 18px 45px rgba(0,0,0,.07);
+    }
+    html[data-theme="dark"] .sheet { box-shadow: 0 22px 55px rgba(0,0,0,.34); }
+    .sheet-head { display: flex; justify-content: space-between; align-items: baseline; flex-wrap: wrap; gap: 8px; margin-bottom: 14px; }
+    .sheet-tag { font-size: 12px; font-weight: 800; text-transform: uppercase; letter-spacing: .08em; color: var(--accent); }
+
+    .legend { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 14px; }
+    .leg {
+      display: inline-flex; align-items: center; gap: 7px;
+      font-size: 12px; font-weight: 700; color: var(--ink);
+      background: var(--leg-bg, var(--card)); padding: 7px 13px; border-radius: 999px;
+      border: 1.5px solid transparent; cursor: pointer; transition: transform .15s, border-color .15s, box-shadow .15s;
+    }
+    .leg:hover { transform: translateY(-1px); }
+    .leg.active { border-color: var(--accent); box-shadow: 0 0 0 2px var(--accent-soft); }
+
+    .ai-box { display: grid; gap: 10px; }
+    .ai-row { display: flex; gap: 10px; flex-wrap: wrap; align-items: center; }
+    .ai-input {
+      flex: 1 1 280px; padding: 12px 16px; border-radius: 16px;
+      border: 1.5px solid var(--line); background: var(--card); color: var(--ink); font-size: 14.5px; outline: none;
+    }
+    .ai-input:focus { border-color: var(--accent); }
+    .ai-result { background: var(--card); border: 1px solid var(--line); border-radius: 18px; padding: 14px 16px; display: none; gap: 10px; }
+    .ai-result.show { display: grid; }
+    .ai-item { padding: 10px 12px; border-radius: 14px; background: var(--sheet); border: 1px solid var(--line); display: grid; gap: 4px; }
+
+    .bento { display: grid; grid-template-columns: repeat(12, 1fr); gap: 12px; }
+    .tile {
+      background: var(--tile-bg, var(--card)); border-radius: 22px; padding: 18px;
+      border: 0; grid-column: span 6; transition: box-shadow .25s, transform .2s, opacity .2s; overflow: hidden;
+    }
+    .tile.span-4 { grid-column: span 4; }
+    .tile.span-5 { grid-column: span 5; }
+    .tile.span-6 { grid-column: span 6; }
+    .tile.span-7 { grid-column: span 7; }
+    .tile.span-8 { grid-column: span 8; }
+    .tile.span-12 { grid-column: span 12; }
+    .tile.accent { background: linear-gradient(150deg, #b8d8e8, #9bbad6); color: #1a222b; }
+    html[data-theme="dark"] .tile.accent { background: linear-gradient(150deg, #3c5b73, #2d4257); color: #f2f6fa; }
+
+    .tile.focus-topic { box-shadow: 0 0 0 3px var(--accent), 0 18px 40px rgba(184, 107, 119, 0.25); transform: translateY(-2px); }
+
+    .big-num { font-size: 42px; font-weight: 900; line-height: 1; letter-spacing: -.03em; }
+    .poster { width: 100%; border-radius: 16px; display: block; margin-bottom: 12px; }
+
+    .editorial-split {
+      display: grid; grid-template-columns: auto 1fr; gap: 24px; align-items: center;
+      font-size: clamp(20px, 2.8vw, 27px); line-height: 1.3; letter-spacing: -.02em; font-weight: 700; padding: 6px 4px;
+    }
+    .ed-left { display: flex; align-items: center; flex-wrap: wrap; gap: 10px; padding-right: 24px; border-right: 1px solid var(--line); }
+    .ed-right { font-weight: 700; }
+    .note-inline { display: inline-block; font-size: 12px; line-height: 1.25; font-weight: 600; color: var(--muted); max-width: 180px; }
+    .sticker {
+      display: inline-flex; align-items: center; gap: 6px; background: var(--accent); color: #fff;
+      font-size: 17px; padding: 4px 12px; border-radius: 999px; transform: rotate(-1.5deg);
+    }
+    html[data-theme="dark"] .sticker { color: #17181c; }
+
+    .desc { margin: 0 0 10px; font-size: 14px; color: var(--muted); line-height: 1.5; }
+    .formula {
+      display: inline-block; font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 12.5px; font-weight: 700; color: var(--ink);
+      background: rgba(255,255,255,.55); padding: 5px 10px; border-radius: 9px; margin-bottom: 10px;
+    }
+    html[data-theme="dark"] .formula { background: rgba(255,255,255,.08); }
+
+    .ex-item {
+      display: flex; justify-content: space-between; align-items: center; gap: 10px;
+      padding: 8px 0; border-top: 1px dashed var(--line); font-size: 14px;
+    }
+    .ex-item:first-of-type { border-top: 0; }
+
+    .ru {
+      cursor: pointer; display: inline-block; padding: 2px 8px; border-radius: 7px;
+      background: rgba(255,255,255,.65); color: var(--ink); transition: background .15s, color .15s;
+    }
+    html[data-theme="dark"] .ru { background: rgba(255,255,255,.12); }
+    body.hide-ru .ru:not(.revealed) {
+      background: rgba(35,36,40,.08); color: transparent; user-select: none; min-width: 28px; text-align: center;
+    }
+    html[data-theme="dark"] body.hide-ru .ru:not(.revealed) { background: rgba(255,255,255,.1); }
+    body.hide-ru .ru:not(.revealed)::after {
+      content: '·'; color: var(--muted); font-size: 15px; font-weight: 900; margin-left: -17px;
+    }
+
+    .speak {
+      border: 0; background: var(--accent-soft); color: var(--accent);
+      padding: 6px 12px; border-radius: 10px; font-weight: 800; font-size: 12px; cursor: pointer; flex: 0 0 auto;
+    }
+    .speak.playing { background: var(--accent); color: #fff; }
+    details.ts { margin-top: 8px; }
+    details.ts summary { cursor: pointer; font-size: 12px; color: var(--muted); font-weight: 700; }
+    details.ts a { display: inline-block; margin-top: 5px; font-size: 12px; color: var(--accent); font-weight: 700; text-decoration: none; }
+
+    /* Мемы: белая/тёмная карточка с обводкой, внутри розовый и зелёный */
+    .meme-tile {
+      background: var(--card);
+      border-radius: 22px;
+      padding: 18px;
+      border: 1.5px solid var(--line);
+      display: grid;
+      gap: 10px;
+    }
+    html[data-theme="dark"] .meme-tile {
+      background: var(--card);
+      border-color: rgba(236, 236, 239, 0.16);
+    }
+
+    .comic-pair { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+    .comic-box { border-radius: 16px; padding: 14px; border: 1px solid rgba(0,0,0,.08); }
+    .comic-box.bad { background: #f8d2d9; color: #731d32; }
+    .comic-box.good { background: #c8edd8; color: #164b30; }
+    html[data-theme="dark"] .comic-box.bad { background: #5e2433; color: #ffd6e0; border-color: rgba(255,255,255,.12); }
+    html[data-theme="dark"] .comic-box.good { background: #1e523a; color: #c8f7de; border-color: rgba(255,255,255,.12); }
+    .comic-lbl { font-size: 11px; font-weight: 900; text-transform: uppercase; letter-spacing: .06em; opacity: .82; }
+    .comic-txt { font-size: 15px; font-weight: 850; margin-top: 5px; }
+
+    .bar-wrap { height: 8px; background: var(--line); border-radius: 999px; overflow: hidden; margin-bottom: 14px; }
+    .bar-fill { height: 100%; width: 3.3%; background: var(--accent); transition: width .25s; }
+
+    .quiz-meta-row { display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap; margin-bottom: 10px; }
+    .q-counter { font-size: 13px; font-weight: 800; color: var(--muted); }
+    .quiz-dots { display: flex; gap: 6px; flex-wrap: wrap; margin-bottom: 14px; }
+    .q-dot {
+      width: 30px; height: 30px; border-radius: 999px; border: 1px solid var(--line);
+      background: var(--card); color: var(--ink); font-size: 12px; font-weight: 700; cursor: pointer;
+    }
+    .q-dot.current { border-color: var(--accent); box-shadow: 0 0 0 2px var(--accent-soft); }
+    .q-dot.ok { background: var(--ok-bg); color: var(--ok-ink); border-color: transparent; }
+    .q-dot.bad { background: var(--warn-bg); color: var(--warn-ink); border-color: transparent; }
+
+    .opts { display: grid; gap: 9px; margin-top: 12px; }
+    .opt {
+      text-align: left; padding: 12px 14px; border-radius: 14px;
+      border: 1.5px solid var(--line); background: var(--card); color: var(--ink);
+      font-weight: 700; font-size: 14.5px; cursor: pointer;
+    }
+    .opt.ok { background: var(--ok-bg); color: var(--ok-ink); border-color: transparent; }
+    .opt.bad { background: var(--warn-bg); color: var(--warn-ink); border-color: transparent; }
+    .words { display: flex; flex-wrap: wrap; gap: 8px; min-height: 44px; padding: 10px; border-radius: 14px; border: 1.5px dashed var(--line); margin: 10px 0; }
+    .w { border: 1px solid var(--accent); background: var(--card); color: var(--ink); padding: 6px 11px; border-radius: 10px; font-weight: 700; cursor: pointer; }
+    .blank-input {
+      width: 100%; max-width: 340px; padding: 11px 14px; border-radius: 12px;
+      border: 1.5px solid var(--line); background: var(--card); color: var(--ink); font-size: 15px; font-weight: 700;
+    }
+    .fb { margin-top: 12px; padding: 12px 14px; border-radius: 14px; font-size: 14px; display: none; font-weight: 600; }
+    .fb.show { display: block; }
+
+    .summary-box { background: var(--card); border-radius: 22px; padding: 22px; border: 1px solid var(--line); display: grid; gap: 14px; }
+    .score-num { font-size: 36px; font-weight: 900; line-height: 1.1; }
+    .mistake-card { padding: 12px 14px; border-radius: 14px; background: var(--sheet); border: 1px solid var(--line); border-left: 4px solid var(--accent); display: grid; gap: 4px; }
+
+    .toast {
+      position: fixed; bottom: 18px; right: 18px; background: var(--ink); color: var(--sheet);
+      padding: 9px 14px; border-radius: 12px; font-size: 12.5px; opacity: 0; pointer-events: none; transition: opacity .2s;
+    }
+    .toast.show { opacity: 1; }
+
+    .view { display: none; }
+    .view.active { display: grid; gap: 20px; }
+    @media (max-width: 820px) {
+      .tile, .tile.span-4, .tile.span-5, .tile.span-6, .tile.span-7, .tile.span-8, .meme-tile { grid-column: span 12; }
+      .comic-pair { grid-template-columns: 1fr; }
+      .editorial-split { grid-template-columns: 1fr; gap: 14px; }
+      .ed-left { padding-right: 0; border-right: 0; }
+    }
+  </style>
+</head>
+<body class="hide-ru">
+<div class="page">
+  <div class="topbar">
+    <div>
+      <div class="brand-title">English Galaxy · А0 Урок 7</div>
+    </div>
+    <div class="controls">
+      <a class="pill" href="index.html">← Все 120 уроков</a>
+      <a class="pill" href="https://youtu.be/YrqvilzbJXQ?si=tTeqy3azHYNE_iF-" target="_blank" rel="noopener">▶ Смотреть урок 7</a>
+      <button class="pill active" id="hideRuBtn">· Показать все</button>
+      <button class="pill" id="rateBtn">🔊 1.0x</button>
+      <button class="pill" id="themeBtn">Тема</button>
+    </div>
+  </div>
+
+  <div class="topbar" style="padding:10px 14px; border-radius:20px;">
+    <div class="controls" id="nav">
+      <button class="pill active" data-v="rules">Правила</button>
+      <button class="pill" data-v="memes">Мемы и приколы</button>
+      <button class="pill" data-v="tests">Тесты</button>
+    </div>
+  </div>
+
+  <section class="view active" id="view-rules">
+    <div class="sheet">
+      <div class="bento">
+        <div class="tile accent span-4">
+          <div class="big-num">TO BE</div>
+          <div style="margin-top:8px; font-weight:800; font-size:17px;">Am, is, are и краткие формы</div>
+          <p style="margin:10px 0 0; font-size:13px; opacity:.9;">Когда в предложении нет глагола: профессии, возраст, усиление и связки.</p>
+        </div>
+        <div class="tile span-8" style="--tile-bg:var(--p-core);">
+          <svg class="poster" viewBox="0 0 640 120">
+            <defs><linearGradient id="l7" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#ecc8b5"/><stop offset="55%" stop-color="#d7d0ec"/><stop offset="100%" stop-color="#cce4da"/></linearGradient></defs>
+            <rect width="640" height="120" fill="url(#l7)"/>
+            <text x="28" y="50" fill="#1e2026" font-size="24" font-weight="900">I'm 30 years old · It's really cheap</text>
+            <text x="28" y="84" fill="#2c303a" font-size="14" font-weight="700">Нажми на «·» у строки — откроется перевод только этого примера</text>
+          </svg>
+          <div class="ex-item"><span><b>I think that you're right</b> — <span class="ru">я думаю, что ты прав</span></span><button class="speak" data-speak="I think that you're right">🔊</button></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="sheet ai-box">
+      <div class="sheet-head" style="margin-bottom:0;">
+        <span class="sheet-tag">Спросить по правилам урока</span>
+        <span class="brand-sub">Поиск по правилам, формулам и примерам урока 7</span>
+      </div>
+      <div class="ai-row">
+        <input class="ai-input" id="aiQuery" type="text" placeholder="Например: am, is, are, years old, too, good, think that..." />
+        <button class="pill active" id="aiAskBtn">Найти ответ</button>
+      </div>
+      <div class="ai-result" id="aiResult"></div>
+    </div>
+
+    <div class="sheet">
+      <div class="editorial-split">
+        <div class="ed-left">
+          <span>В уроке</span>
+          <span class="sticker">10 правил</span>
+          <span class="note-inline">Формы to be, отрицания, вопросы и связки речи.</span>
+        </div>
+        <div class="ed-right">
+          Главный трюк: нет обычного глагола — ставь <b>am / is / are</b> (или краткую форму).
+        </div>
+      </div>
+    </div>
+
+    <div class="sheet">
+      <div class="sheet-head">
+        <span class="sheet-tag">Правила по пастельным связям</span>
+        <span class="brand-sub" id="legendHint">Нажми на тему, чтобы подсветить её</span>
+      </div>
+      <div class="legend" id="legendBar">
+        <button class="leg active" data-grp="all">Все темы</button>
+        <button class="leg" data-grp="core" style="--leg-bg:var(--p-core)">Формы am / is / are</button>
+        <button class="leg" data-grp="move" style="--leg-bg:var(--p-move)">Краткие формы</button>
+        <button class="leg" data-grp="ref" style="--leg-bg:var(--p-ref)">Профессии и возраст</button>
+        <button class="leg" data-grp="tone" style="--leg-bg:var(--p-tone)">Усиление и связки</button>
+      </div>
+      <div class="bento" id="rulesBento"></div>
+    </div>
+  </section>
+
+  <section class="view" id="view-memes">
+    <div class="sheet">
+      <div class="sheet-head"><span class="sheet-tag">Мемы и приколы урока 7</span><span class="brand-sub">Было / Как надо</span></div>
+      <div class="bento" id="memesBento"></div>
+    </div>
+  </section>
+
+  <section class="view" id="view-tests">
+    <div class="sheet">
+      <div class="bar-wrap"><div class="bar-fill" id="barFill"></div></div>
+
+      <div id="quizStage">
+        <div class="quiz-meta-row">
+          <div class="q-counter" id="qCounter">Вопрос 1 / 30</div>
+          <div style="display:flex;gap:8px;align-items:center;">
+            <button class="pill" id="qPrev">← Назад</button>
+            <button class="speak" id="qSpeak">🔊 Послушать фразу</button>
+          </div>
+        </div>
+        <div class="quiz-dots" id="quizDots"></div>
+        <h2 id="qTitle" style="margin:0 0 8px;"></h2>
+        <p class="desc" id="qHint"></p>
+        <div id="qBody"></div>
+        <div class="fb" id="qFb"></div>
+        <div style="display:flex;gap:8px;margin-top:14px;flex-wrap:wrap;">
+          <button class="pill active" id="qNext">Следующий вопрос</button>
+          <button class="pill" id="qReset">Начать заново</button>
+        </div>
+      </div>
+
+      <div id="quizSummary" style="display:none;"></div>
+    </div>
+  </section>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+  const VID = 'https://youtu.be/YrqvilzbJXQ';
+
+  function makeScene(theme, title, sub) {
+    const pal = {
+      core:['#9db4c8','#c7d7e6','🧩'],
+      move:['#9fc2b5','#cfe3da','🚫'],
+      ref:['#b8aed4','#dcd5ee','💬'],
+      tone:['#d9b4a3','#eed8cc','✨']
+    };
+    const [c1,c2,ico] = pal[theme] || pal.core;
+    return `<svg class="poster" viewBox="0 0 420 82"><defs><linearGradient id="g3_${theme}_${title.length}" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="${c1}"/><stop offset="100%" stop-color="${c2}"/></linearGradient></defs><rect width="420" height="82" fill="url(#g3_${theme}_${title.length})"/><circle cx="378" cy="41" r="25" fill="rgba(255,255,255,.35)"/><text x="378" y="50" font-size="21" text-anchor="middle">${ico}</text><text x="16" y="38" fill="#1d2026" font-size="18" font-weight="900">${title}</text><text x="16" y="64" fill="#323741" font-size="12" font-weight="700">${sub}</text></svg>`;
+  }
+
+  const RULES = [
+    { id:'r1', grp:'core', span:'span-6', title:'I am + место / состояние', sub:'нет глагола — нужен am', desc:'В настоящем времени без глагола используем форму am (и now ставим в конец).', formula:'I am + adjective / place', sec:180, ts:'03:00',
+      ex:[["I am here","я здесь"],["I am busy","я занят"],["I am at home","я дома"]] },
+    { id:'r2', grp:'core', span:'span-6', title:'He / She / It is', sub:'звонкое [z] в is', desc:'С he, she, it используем is; после my/your артикль не ставим.', formula:'he/she/it is + ...', sec:304, ts:'05:04',
+      ex:[["He is my friend","он мой друг"],["She is very beautiful","она очень красивая"],["It is very important","это очень важно"]] },
+    { id:'r3', grp:'core', span:'span-12', title:'We / You / They are', sub:'британское и американское', desc:'С we, you, they ставим are; во множественном числе артикль не нужен.', formula:'we/you/they are + ...', sec:558, ts:'09:18',
+      ex:[["We are in America now","мы сейчас в Америке"],["You are very smart","ты очень умный"],["They are my friends","они мои друзья"]] },
+    { id:'r4', grp:'move', span:'span-6', title:"I'm, he's, she's, it's", sub:'разговорные формы', desc:'В живой речи чаще используют краткие формы глагола to be.', formula:"I'm / he's / she's / it's", sec:865, ts:'14:25',
+      ex:[["I'm ready","я готов"],["She's at school","она в школе"],["It's difficult","это сложно"]] },
+    { id:'r5', grp:'move', span:'span-6', title:"We're, you're, they're", sub:'короткие формы множ.', desc:'Краткие формы для множественного числа и обращения на «ты/вы».', formula:"we're / you're / they're", sec:1226, ts:'20:26',
+      ex:[["We're at home","мы дома"],["You're really right","ты действительно прав"],["They're happy","они счастливы"]] },
+    { id:'r6', grp:'ref', span:'span-6', title:'Профессии с артиклем', sub:"I'm a / He's a", desc:'Говоря о профессии в единственном числе, ставим неопределённый артикль.', formula:"I'm / he's / she's + a/an + job", sec:1372, ts:'22:52',
+      ex:[["I'm a manager","я менеджер"],["He's a doctor","он врач"],["She's a designer","она дизайнер"]] },
+    { id:'r7', grp:'ref', span:'span-6', title:'Возраст через to be', sub:'years old или просто число', desc:'Возраст выражаем через to be: можно добавить years old или сказать короче.', formula:"I'm 30 years old · He's 18", sec:1495, ts:'24:55',
+      ex:[["I'm 30 years old","мне 30 лет"],["He's 18","ему 18"],["She's 35","ей 35"]] },
+    { id:'r8', grp:'ref', span:'span-12', title:"It's a + существительное", sub:'mistake, problem, fact', desc:'Если после to be идёт исчисляемое существительное в единственном числе, нужен артикль.', formula:"It's a/an + singular noun", sec:2085, ts:'34:45',
+      ex:[["It's a mistake","это ошибка"],["It's a problem","это проблема"],["It's a question","это вопрос"]] },
+    { id:'r9', grp:'tone', span:'span-6', title:'Усиление и too', sub:'very, so, really, too', desc:'С to be ставим прилагательное (cheap, good, bad) и усиливаем его словами very, so, really или too.', formula:"It's very/so/really/too + adj", sec:1770, ts:'29:30',
+      ex:[["It's really cheap","это действительно дёшево"],["It's too expensive","это слишком дорого"],["It's so good","это так хорошо"]] },
+    { id:'r10', grp:'tone', span:'span-6', title:'I think (that) / I see that', sub:'сложные фразы по частям', desc:'Разбираем части предложения отдельно: в части с глаголом to be не нужен, в части без него — нужен.', formula:'I think (that) + clause', sec:2345, ts:'39:05',
+      ex:[["I think that you're right","я думаю, что ты прав"],["I think that he is busy now","я думаю, что он сейчас занят"],["I see that you are here","я вижу, что ты здесь"]] }
+  ];
+
+  const MEMES = [
+    { bad:'I here.', good:"I'm here.", note:'Без глагола в настоящем времени нужен to be.' },
+    { bad:'He is my a friend.', good:'He is my friend.', note:'После притяжательного my артикль не ставим.' },
+    { bad:"I'm 30 years.", good:"I'm 30 years old.", note:'Для «лет» говорим years old (или просто I’m 30).' },
+    { bad:"I'm manager.", good:"I'm a manager.", note:'Профессия в единственном числе требует артикль.' },
+    { bad:'I understand you very good.', good:'I understand you very well.', note:'С обычным глаголом — well, с to be — good.' },
+    { bad:'We are now in America.', good:'We are in America now.', note:'Now обычно ставится в конце фразы.' },
+    { bad:'He have a wife.', good:'He has a wife.', note:'С he используем has.' },
+    { bad:'I think that he busy.', good:'I think that he is busy.', note:'Во второй части тоже нужна форма to be.' }
+  ];
+
+  const QUESTIONS = [
+    { title:'«Я здесь». Выбери вариант:', hint:'Без глагола нужен am.', type:'mc', opts:["I'm here.",'I here.','I has here.'], ans:0, speak:"I'm here.", why:"I'm here." },
+    { title:'«Он мой друг». Без артикля после my:', hint:'My friend.', type:'mc', opts:['He is my friend.','He is my a friend.','He my friend.'], ans:0, speak:'He is my friend.', why:'После my артикль не ставится.' },
+    { title:'I ___ 30 years old.', hint:'Форма для I.', type:'gap', ans:"'m", speak:"I'm 30 years old.", why:"I'm 30 years old." },
+    { title:'Собери: «Я думаю, что ты прав»', hint:'Разбей на две части.', type:'pz', words:["right","you're","that","think","I"], ans:['I','think','that',"you're",'right'], speak:"I think that you're right.", why:"I think that you're right." },
+    { title:'«Это слишком дорого».', hint:'«Слишком» = too.', type:'mc', opts:["It's too expensive.","It's very expensive to.",'It too expensive.'], ans:0, speak:"It's too expensive.", why:"It's too expensive." },
+    { title:'He ___ a doctor.', hint:'Профессия с артиклем.', type:'gap', ans:'is', speak:'He is a doctor.', why:'He is a doctor.' },
+    { title:'«Я понимаю тебя очень хорошо».', hint:'Обычный глагол → well.', type:'mc', opts:['I understand you very well.','I understand you very good.','I am understand you well.'], ans:0, speak:'I understand you very well.', why:'С обычным глаголом — well.' },
+    { title:'Собери: «Мы сейчас в Америке»', hint:'Now в конце.', type:'pz', words:['now','America','in','are','We'], ans:['We','are','in','America','now'], speak:'We are in America now.', why:'Now в конце.' },
+    { title:'She ___ very beautiful.', hint:'Форма для she.', type:'gap', ans:'is', speak:'She is very beautiful.', why:'She is very beautiful.' },
+    { title:'«Это ошибка».', hint:'Нужен артикль.', type:'mc', opts:["It's a mistake.",'It mistake.',"It's mistake."], ans:0, speak:"It's a mistake.", why:"It's a mistake." },
+    { title:"It's ___ cheap.", hint:'«Действительно» / «реально».', type:'gap', ans:'really', speak:"It's really cheap.", why:"It's really cheap." },
+    { title:'Собери: «Они мои друзья»', hint:'They are my friends.', type:'pz', words:['friends','my','are','They'], ans:['They','are','my','friends'], speak:'They are my friends.', why:'They are my friends.' },
+    { title:'«Ты очень умный».', hint:'Частое слово — smart.', type:'mc', opts:['You are very smart.','You is very smart.','You are very smarts.'], ans:0, speak:'You are very smart.', why:'You are very smart.' },
+    { title:'We ___ at home.', hint:'Краткая форма we + are.', type:'gap', ans:"'re", speak:"We're at home.", why:"We're at home." },
+    { title:'I ___ a manager.', hint:'Я менеджер.', type:'gap', ans:"'m", speak:"I'm a manager.", why:"I'm a manager." },
+    { title:'Собери: «Это очень важно»', hint:'It is very important.', type:'pz', words:['important','very','is','It'], ans:['It','is','very','important'], speak:'It is very important.', why:'It is very important.' },
+    { title:'___ 18.', hint:'«Ему 18».', type:'gap', ans:"He's", speak:"He's 18.", why:"He's 18." },
+    { title:'«Это так хорошо».', hint:'So good.', type:'mc', opts:["It's so good.","It's so well.",'It so good.'], ans:0, speak:"It's so good.", why:"It's so good." },
+    { title:'She ___ a designer.', hint:'Она дизайнер.', type:'gap', ans:'is', speak:'She is a designer.', why:'She is a designer.' },
+    { title:'Собери: «Я вижу, что ты здесь»', hint:'I see that you are here.', type:'pz', words:['here','are','you','that','see','I'], ans:['I','see','that','you','are','here'], speak:'I see that you are here.', why:'I see that you are here.' },
+    { title:'«Она в школе».', hint:'At school.', type:'mc', opts:["She's at school.",'She at school.',"She's in schoola."], ans:0, speak:"She's at school.", why:"She's at school." },
+    { title:"It's ___ difficult.", hint:'«Сложно» (слово в уроке).', type:'gap', ans:'very', speak:"It's very difficult.", why:"It's very difficult." },
+    { title:'They ___ happy.', hint:'Краткая форма they + are.', type:'gap', ans:"'re", speak:"They're happy.", why:"They're happy." },
+    { title:'Собери: «Я из России»', hint:"I'm from Russia.", type:'pz', words:['Russia','from',"I'm"], ans:["I'm",'from','Russia'], speak:"I'm from Russia.", why:"I'm from Russia." },
+    { title:'«Это действительно замечательно».', hint:'Wonderful.', type:'mc', opts:["It's really wonderful.",'It really wonder.',"It's wonderfuls."], ans:0, speak:"It's really wonderful.", why:"It's really wonderful." },
+    { title:'I have a ___.', hint:'«Семья» (из мини-истории).', type:'gap', ans:'family', speak:'I have a family.', why:'I have a family.' },
+    { title:'Собери: «Он мой лучший друг»', hint:'My best friend.', type:'pz', words:['friend','best','my','is','He'], ans:['He','is','my','best','friend'], speak:'He is my best friend.', why:'He is my best friend.' },
+    { title:'She ___ 35.', hint:'Возраст.', type:'gap', ans:'is', speak:'She is 35.', why:'She is 35.' },
+    { title:'«Они живут вместе».', hint:'Обычный глагол live.', type:'mc', opts:['They live together.','They are live together.','They lives together.'], ans:0, speak:'They live together.', why:'They live together.' },
+    { title:"It's a ___.", hint:'«Вопрос».', type:'gap', ans:'question', speak:"It's a question.", why:"It's a question." }
+  ];
+
+  const root = document.documentElement;
+  const savedTheme = localStorage.getItem('eg_bento_theme') || (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+  function setTheme(t){ root.dataset.theme=t; localStorage.setItem('eg_bento_theme',t); document.getElementById('themeBtn').textContent=t==='dark'?'☀️ Светлая':'🌙 Тёмная'; }
+  setTheme(savedTheme);
+  document.getElementById('themeBtn').onclick = () => setTheme(root.dataset.theme==='dark'?'light':'dark');
+
+  const hideBtn = document.getElementById('hideRuBtn');
+  function syncHideBtn(){
+    const hidden = document.body.classList.contains('hide-ru');
+    hideBtn.textContent = hidden ? '· Показать все' : '· Скрыть все';
+    hideBtn.classList.toggle('active', hidden);
+  }
+  hideBtn.onclick = () => {
+    const hidden = document.body.classList.toggle('hide-ru');
+    if (!hidden) document.querySelectorAll('.ru.revealed').forEach(el => el.classList.remove('revealed'));
+    syncHideBtn();
+  };
+  document.addEventListener('click', e => {
+    const ru = e.target.closest('.ru');
+    if (ru && document.body.classList.contains('hide-ru')) ru.classList.toggle('revealed');
+  });
+
+  let rate = 1.0;
+  document.getElementById('rateBtn').onclick = () => { rate = rate===1.0?0.82:1.0; document.getElementById('rateBtn').textContent=`🔊 ${rate.toFixed(2)}x`; };
+  function showToast(msg){ const el=document.getElementById('toast'); el.textContent=msg; el.classList.add('show'); clearTimeout(el._t); el._t=setTimeout(()=>el.classList.remove('show'),2000); }
+
+  function speakText(txt, btn){
+    if(!txt) return;
+    if(!('speechSynthesis' in window)){ showToast('Озвучка недоступна'); return; }
+    try {
+      speechSynthesis.cancel();
+      const u = new SpeechSynthesisUtterance(txt);
+      const voices = speechSynthesis.getVoices ? speechSynthesis.getVoices() : [];
+      const en = voices.find(v => /^en/i.test(v.lang));
+      if (en) u.voice = en;
+      u.lang = 'en-US'; u.rate = rate;
+      if (btn) btn.classList.add('playing');
+      u.onend = u.onerror = () => { if (btn) btn.classList.remove('playing'); };
+      speechSynthesis.speak(u);
+      showToast('🔊 ' + txt);
+    } catch { showToast('Не удалось запустить озвучку'); }
+  }
+  if ('speechSynthesis' in window && speechSynthesis.onvoiceschanged !== undefined) {
+    speechSynthesis.onvoiceschanged = () => speechSynthesis.getVoices();
+  }
+  document.addEventListener('click', e => { const btn = e.target.closest('[data-speak]'); if (btn) speakText(btn.dataset.speak, btn); });
+
+  const grpVar = { core:'var(--p-core)', move:'var(--p-move)', ref:'var(--p-ref)', tone:'var(--p-tone)' };
+  const grpLabels = { core:'Формы am / is / are', move:'Краткие формы', ref:'Профессии и возраст', tone:'Усиление и связки' };
+  const bento = document.getElementById('rulesBento');
+  let focusTimer = null;
+
+  function renderRules(filterGrp = 'all'){
+    const list = filterGrp === 'all' ? RULES : RULES.filter(r => r.grp === filterGrp);
+    bento.innerHTML = '';
+    list.forEach(r => {
+      const bg = grpVar[r.grp] || 'var(--p-tone)';
+      const card = document.createElement('div');
+      card.className = `tile ${r.span}`;
+      card.dataset.id = r.id;
+      card.dataset.grp = r.grp;
+      card.style.setProperty('--tile-bg', bg);
+      card.innerHTML = `
+        ${makeScene(r.grp, r.title, r.sub)}
+        <p class="desc">${r.desc}</p>
+        <div class="formula">${r.formula}</div>
+        ${r.ex.map(([en,ru])=>`<div class="ex-item"><span><b>${en}</b> — <span class="ru">${ru}</span></span><button class="speak" data-speak="${en.replace(/"/g,'&quot;')}">🔊</button></div>`).join('')}
+        <details class="ts"><summary>▸ видео</summary><a href="${VID}&t=${r.sec}s" target="_blank" rel="noopener">Открыть на ${r.ts} ↗</a></details>
+      `;
+      bento.appendChild(card);
+    });
+  }
+
+  document.querySelectorAll('#legendBar .leg').forEach(btn => {
+    btn.onclick = () => {
+      document.querySelectorAll('#legendBar .leg').forEach(x => x.classList.remove('active'));
+      btn.classList.add('active');
+      const grp = btn.dataset.grp;
+      if (grp === 'all') delete root.dataset.topic;
+      else root.dataset.topic = grp;
+      renderRules(grp);
+      document.getElementById('legendHint').textContent = grp === 'all'
+        ? 'Нажми на тему, чтобы сменить фон и подсветить её'
+        : `Тема и фон: ${grpLabels[grp]}`;
+    };
+  });
+
+  function focusRuleById(id){
+    openView('rules');
+    delete root.dataset.topic;
+    renderRules('all');
+    document.querySelectorAll('#legendBar .leg').forEach(x => x.classList.toggle('active', x.dataset.grp === 'all'));
+    document.querySelectorAll('.tile.focus-topic').forEach(el => el.classList.remove('focus-topic'));
+    const card = bento.querySelector(`.tile[data-id="${id}"]`);
+    if (card) {
+      card.classList.add('focus-topic');
+      card.scrollIntoView({ behavior:'smooth', block:'center' });
+      clearTimeout(focusTimer);
+      focusTimer = setTimeout(() => card.classList.remove('focus-topic'), 2600);
+    }
+  }
+
+  function norm(s){ return (s||'').toLowerCase().replace(/[^a-zа-яё0-9\s'-]/gi,' ').replace(/\s+/g,' ').trim(); }
+
+  function runAiQuery(){
+    const raw = document.getElementById('aiQuery').value.trim();
+    const box = document.getElementById('aiResult');
+    if (!raw) { box.classList.remove('show'); box.innerHTML = ''; return; }
+    const tokens = norm(raw).split(' ').filter(t => t.length >= 2);
+    const scored = RULES.map(r => {
+      const hay = norm(`${r.title} ${r.sub} ${r.desc} ${r.formula} ${r.ex.flat().join(' ')}`);
+      let score = 0;
+      for (const t of tokens) if (hay.includes(t)) score += t.length >= 4 ? 3 : 1;
+      return { r, score };
+    }).filter(x => x.score > 0).sort((a,b) => b.score - a.score).slice(0, 2);
+
+    box.classList.add('show');
+    if (!scored.length) {
+      box.innerHTML = `<div class="ai-item"><b>Совпадений не найдено</b><span class="brand-sub">Попробуй: <i>am</i>, <i>is</i>, <i>are</i>, <i>isn't</i>, <i>where</i>.</span></div>`;
+      return;
+    }
+    box.innerHTML = scored.map(({ r }) => `
+      <div class="ai-item">
+        <div style="display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;align-items:center;">
+          <b>${r.title}</b>
+          <span class="brand-sub">${grpLabels[r.grp]}</span>
+        </div>
+        <div class="desc" style="margin:0;">${r.desc}</div>
+        <div style="font-size:13.5px;"><b>${r.ex[0][0]}</b> — ${r.ex[0][1]}</div>
+        <div><button class="pill" onclick="focusRuleById('${r.id}')">Подсветить правило</button></div>
+      </div>
+    `).join('');
+  }
+
+  document.getElementById('aiAskBtn').onclick = runAiQuery;
+  document.getElementById('aiQuery').addEventListener('keydown', e => { if (e.key === 'Enter') runAiQuery(); });
+
+  renderRules('all');
+
+  document.getElementById('memesBento').innerHTML = MEMES.map((m)=>`
+    <div class="tile meme-tile span-6">
+      <div class="comic-pair">
+        <div class="comic-box bad"><div class="comic-lbl">Было</div><div class="comic-txt">${m.bad}</div></div>
+        <div class="comic-box good"><div class="comic-lbl">Как надо</div><div class="comic-txt">${m.good}</div></div>
+      </div>
+      <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;">
+        <span style="font-size:13.5px;font-weight:700;">${m.note}</span>
+        <button class="speak" data-speak="${m.good.replace(/"/g,'&quot;')}">🔊</button>
+      </div>
+    </div>
+  `).join('');
+
+  function openView(v){
+    document.querySelectorAll('#nav .pill').forEach(x=>x.classList.toggle('active', x.dataset.v===v));
+    document.querySelectorAll('.view').forEach(x=>x.classList.remove('active'));
+    document.getElementById('view-'+v).classList.add('active');
+  }
+  document.querySelectorAll('#nav .pill').forEach(btn=>{ btn.onclick = () => openView(btn.dataset.v); });
+
+  const STATE_KEY = 'eg_lesson7_quiz_v1';
+  let state = { qi: 0, score: 0, answered: [], results: [], userAnswers: [], finished: false };
+  try {
+    const raw = JSON.parse(localStorage.getItem(STATE_KEY));
+    if (raw && Array.isArray(raw.answered)) state = { ...state, ...raw };
+  } catch {}
+
+  function saveState(){ localStorage.setItem(STATE_KEY, JSON.stringify(state)); }
+  function correctText(item){ return item.type === 'mc' ? item.opts[item.ans] : item.type === 'gap' ? item.ans : item.ans.join(' '); }
+
+  function showSummary(){
+    document.getElementById('quizStage').style.display = 'none';
+    const sum = document.getElementById('quizSummary');
+    sum.style.display = 'block';
+    document.getElementById('barFill').style.width = '100%';
+    document.getElementById('qCounter').textContent = `Готово: ${QUESTIONS.length} / ${QUESTIONS.length}`;
+    const pct = Math.round((state.score / QUESTIONS.length) * 100);
+    const mistakes = QUESTIONS.map((q, idx) => ({ q, idx, ok: state.results[idx], yours: state.userAnswers[idx] })).filter(x => x.ok !== true);
+
+    sum.innerHTML = `
+      <div class="summary-box">
+        <div class="sheet-tag">Итог тренировки · Урок 7</div>
+        <div class="score-num">${state.score} / ${QUESTIONS.length}</div>
+        <p class="desc" style="margin:0;">Точность: <b>${pct}%</b>.</p>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;">
+          <button class="pill active" id="sumRestart">Пройти ещё раз</button>
+          <button class="pill" id="sumBack">Вернуться к правилам</button>
+        </div>
+        ${mistakes.length ? `
+          <div style="display:grid;gap:8px;margin-top:4px;">
+            <b>Разбор ошибок и пропусков (${mistakes.length}):</b>
+            ${mistakes.map(m => `
+              <div class="mistake-card">
+                <div><b>${m.idx + 1}. ${m.q.title}</b></div>
+                <div style="font-size:13px;color:var(--warn-ink);">Твой ответ: ${m.yours || 'не отвечено'}</div>
+                <div style="font-size:13px;color:var(--ok-ink);">Правильно: <b>${correctText(m.q)}</b> — ${m.q.why}</div>
+                <div><button class="pill" onclick="jumpToQ(${m.idx})">Открыть вопрос ${m.idx + 1}</button></div>
+              </div>
+            `).join('')}
+          </div>
+        ` : `<div class="desc" style="margin:0;">Ошибок нет — идеально!</div>`}
+      </div>
+    `;
+    document.getElementById('sumRestart').onclick = resetQuiz;
+    document.getElementById('sumBack').onclick = () => openView('rules');
+  }
+
+  window.jumpToQ = function(idx){ state.qi = idx; state.finished = false; saveState(); renderQ(); };
+  function resetQuiz(){ state = { qi: 0, score: 0, answered: [], results: [], userAnswers: [], finished: false }; saveState(); renderQ(); }
+  function recalcScore(){ state.score = state.results.filter(Boolean).length; }
+
+  function awardCurrent(isCorrect, why, yoursText, fallback){
+    state.answered[state.qi] = true;
+    state.results[state.qi] = Boolean(isCorrect);
+    state.userAnswers[state.qi] = yoursText;
+    recalcScore();
+    saveState();
+
+    const fb = document.getElementById('qFb');
+    fb.className = 'fb show';
+    if (isCorrect) {
+      fb.style.background = 'var(--ok-bg)'; fb.style.color = 'var(--ok-ink)';
+      fb.textContent = 'Верно! ' + why;
+    } else {
+      fb.style.background = 'var(--warn-bg)'; fb.style.color = 'var(--warn-ink)';
+      fb.textContent = (fallback ? fallback + ' ' : 'Без штрафов — ') + why;
+    }
+    renderDots();
+  }
+
+  function renderDots(){
+    document.getElementById('quizDots').innerHTML = QUESTIONS.map((_, i) => {
+      const cls = ['q-dot'];
+      if (i === state.qi) cls.push('current');
+      if (state.answered[i]) cls.push(state.results[i] ? 'ok' : 'bad');
+      return `<button class="${cls.join(' ')}" onclick="jumpToQ(${i})">${i + 1}</button>`;
+    }).join('');
+  }
+
+  function renderQ(){
+    if (state.finished) { showSummary(); return; }
+    document.getElementById('quizSummary').style.display = 'none';
+    document.getElementById('quizStage').style.display = 'block';
+
+    const item = QUESTIONS[state.qi];
+    const shownNum = Math.min(state.qi + 1, QUESTIONS.length);
+    document.getElementById('barFill').style.width = `${(shownNum / QUESTIONS.length) * 100}%`;
+    document.getElementById('qCounter').textContent = `Вопрос ${shownNum} / ${QUESTIONS.length}`;
+    renderDots();
+    document.getElementById('qTitle').textContent = item.title;
+    document.getElementById('qHint').textContent = item.hint;
+    const fb = document.getElementById('qFb'); fb.className = 'fb'; fb.textContent = '';
+    const body = document.getElementById('qBody');
+    let locked = Boolean(state.answered[state.qi]);
+
+    if (item.type === 'mc') {
+      body.innerHTML = `<div class="opts">${item.opts.map((o,i)=>`<button class="opt" data-i="${i}">${o}</button>`).join('')}</div>`;
+      body.querySelectorAll('.opt').forEach(btn=>{
+        btn.onclick = () => {
+          if (locked) return; locked = true;
+          const i = Number(btn.dataset.i);
+          if (i === item.ans) { btn.classList.add('ok'); awardCurrent(true, item.why, item.opts[i]); }
+          else { btn.classList.add('bad'); body.querySelectorAll('.opt')[item.ans].classList.add('ok'); awardCurrent(false, item.why, item.opts[i]); }
+        };
+      });
+      if (locked) {
+        const prev = state.userAnswers[state.qi];
+        body.querySelectorAll('.opt').forEach((btn, i) => {
+          if (i === item.ans) btn.classList.add('ok');
+          else if (btn.textContent === prev) btn.classList.add('bad');
+        });
+        fb.className = 'fb show';
+        fb.style.background = state.results[state.qi] ? 'var(--ok-bg)' : 'var(--warn-bg)';
+        fb.style.color = state.results[state.qi] ? 'var(--ok-ink)' : 'var(--warn-ink)';
+        fb.textContent = (state.results[state.qi] ? 'Верно! ' : 'Без штрафов — ') + item.why;
+      }
+    } else if (item.type === 'gap') {
+      const savedVal = state.userAnswers[state.qi] || '';
+      body.innerHTML = `<input class="blank-input" id="gapIn" placeholder="Введи слово..." value="${savedVal.replace(/"/g,'&quot;')}" /> <button class="pill active" id="chkGap">Проверить</button>`;
+      document.getElementById('chkGap').onclick = () => {
+        if (locked) return; locked = true;
+        const val = document.getElementById('gapIn').value.trim();
+        if (val.toLowerCase() === item.ans.toLowerCase()) awardCurrent(true, item.why, val);
+        else awardCurrent(false, item.why, val, `Ответ: ${item.ans}.`);
+      };
+      if (locked) {
+        fb.className = 'fb show';
+        fb.style.background = state.results[state.qi] ? 'var(--ok-bg)' : 'var(--warn-bg)';
+        fb.style.color = state.results[state.qi] ? 'var(--ok-ink)' : 'var(--warn-ink)';
+        fb.textContent = (state.results[state.qi] ? 'Верно! ' : `Ответ: ${item.ans}. `) + item.why;
+      }
+    } else {
+      body.innerHTML = `<div class="words" id="line"></div><div class="words" id="bank"></div><button class="pill" id="chkW">Проверить</button>`;
+      const bank = document.getElementById('bank'), line = document.getElementById('line');
+      item.words.forEach(w=>{
+        const el = document.createElement('button'); el.className = 'w'; el.textContent = w;
+        el.onclick = () => { if (!locked) (el.parentElement === bank ? line : bank).appendChild(el); };
+        bank.appendChild(el);
+      });
+      document.getElementById('chkW').onclick = () => {
+        if (locked) return; locked = true;
+        const got = [...line.children].map(x=>x.textContent);
+        if (JSON.stringify(got) === JSON.stringify(item.ans)) awardCurrent(true, item.why, got.join(' '));
+        else awardCurrent(false, item.why, got.join(' '), `Вариант: ${item.ans.join(' ')}.`);
+      };
+      if (locked) {
+        fb.className = 'fb show';
+        fb.style.background = state.results[state.qi] ? 'var(--ok-bg)' : 'var(--warn-bg)';
+        fb.style.color = state.results[state.qi] ? 'var(--ok-ink)' : 'var(--warn-ink)';
+        fb.textContent = (state.results[state.qi] ? 'Верно! ' : `Вариант: ${item.ans.join(' ')}. `) + item.why;
+      }
+    }
+
+    const qPrev = document.getElementById('qPrev');
+    qPrev.disabled = state.qi === 0;
+    qPrev.onclick = () => { if (state.qi > 0) { state.qi -= 1; saveState(); renderQ(); } };
+
+    const qSpeak = document.getElementById('qSpeak');
+    qSpeak.onclick = () => speakText(item.speak, qSpeak);
+
+    const qNext = document.getElementById('qNext');
+    qNext.textContent = state.qi === QUESTIONS.length - 1 ? 'Показать итог' : 'Следующий вопрос';
+    qNext.onclick = () => {
+      if (state.qi < QUESTIONS.length - 1) { state.qi += 1; saveState(); renderQ(); }
+      else { state.finished = true; saveState(); showSummary(); }
+    };
+    document.getElementById('qReset').onclick = resetQuiz;
+  }
+  renderQ();
+</script>
+</body>
+</html>
