@@ -207,47 +207,17 @@
   const READY_LESSONS = new Set([1, 2, 3, 4, 5, 6, 7, 8, 9, 10]);
 
   const LESSON_META = {
-    1: {
-      title: 'База и первые связки',
-      desc: 'Present Simple, you = ты/вы, live in, want to, like -ing и тест на 30 вопросов.'
-    },
-    2: {
-      title: 'Отрицания и вопросы',
-      desc: "don't / doesn't, вопросы do / does, he/she/it + -s, короткие ответы и тест."
-    },
-    3: {
-      title: 'Урок 3',
-      desc: 'Базовые связки, Present Simple, местоимения и первые фразы.'
-    },
-    4: {
-      title: 'Урок 4',
-      desc: 'Базовые связки, Present Simple, местоимения и первые фразы.'
-    },
-    5: {
-      title: 'Урок 5',
-      desc: 'Базовые связки, Present Simple, местоимения и первые фразы.'
-    },
-    6: {
-      title: 'Урок 6',
-      desc: 'Базовые связки, Present Simple, местоимения и первые фразы.'
-    },
-    7: {
-      title: 'Урок 7',
-      desc: 'Базовые связки, Present Simple, местоимения и первые фразы.'
-    },
-    8: {
-      title: 'Отрицания to be',
-      desc: "I'm not, isn't, aren't, at home / in the park, here/there, tired/afraid и тест на 30 вопросов."
-    },
-    9: {
-      title: 'Вопросы с to be',
-      desc: 'Am I, are you, is he/she/it, профессии с артиклем, or not, краткие ответы и тест.'
-    },
-    10: {
-      title: 'Специальные вопросы',
-      desc: 'Where, why, how, when, what, who, how much, how old, where ... from и диалоги.'
-    }
-  };
+  1: { title: 'База и первые связки', sub: 'Present Simple, you = ты/вы, live in, want to, like -ing и тест на 30 вопросов.' },
+  2: { title: 'Отрицания и вопросы', sub: "don't / doesn't, вопросы do / does, he/she/it + -s, короткие ответы и тест." },
+  3: { title: 'Вопросы в Present Simple', sub: 'Do / does, порядок слов, often / usually / really, want to и тест на 30 вопросов.' },
+  4: { title: 'Вопросы и ответы с do/does', sub: 'Упражнения на вопросы в Present Simple, краткие ответы и закрепление.' },
+  5: { title: 'Отрицания и связки речи', sub: 'Закрепление отрицаний, базовых конструкций и разговорных фраз.' },
+  6: { title: 'Утверждения и вопросы', sub: 'Практика Present Simple, местоимения, артикли и живые диалоги.' },
+  7: { title: 'Практика и закрепление', sub: 'Повторение базовых формул, предлогов и вопросов в речи.' },
+  8: { title: 'Отрицания to be', sub: "I'm not, isn't, aren't, at home / in the park, here/there, tired/afraid и тест на 30 вопросов." },
+  9: { title: 'Вопросы с to be', sub: 'Am I, are you, is he/she/it, профессии с артиклем, or not, краткие ответы и тест.' },
+  10: { title: 'Специальные вопросы', sub: 'Where, why, how, when, what, who, how much, how old, where ... from и диалоги.' },
+};
 
   const PALETTES = ['var(--c-rose)', 'var(--c-sage)', 'var(--c-sky)', 'var(--c-sand)', 'var(--c-lav)'];
 
@@ -279,7 +249,7 @@
 
       if (ready) {
         const meta = LESSON_META[n] || {
-          title: `Урок ${n}`,
+          title: `Урок ${n} · Экспресс-курс A0`,
           desc: 'Разбор правил, мемы, озвучка и тест.'
         };
         el.style.setProperty('--card-bg', PALETTES[(n - 1) % PALETTES.length]);
