@@ -6,24 +6,56 @@
   <title>English Galaxy · A0 Lesson 3</title>
   <style>
     :root {
-      --outer: #ece8e4;
-      --aura-a: #e8c5d0;
-      --aura-b: #cfe3d8;
-      --aura-c: #d8d0ec;
-      --sheet: #faf8f5;
+      --outer: #e9efe9;
+      --aura-a: #cfe3d8;
+      --aura-b: #d8d0ec;
+      --aura-c: #f0d7cc;
+      --sheet: #f8faf7;
       --card: #ffffff;
       --ink: #232428;
       --muted: #6b6e76;
-      --accent: #b86b77;
-      --accent-soft: rgba(184, 107, 119, 0.14);
+      --accent: #4f7c6b;
+      --accent-soft: rgba(79, 124, 107, 0.14);
       --line: rgba(35, 36, 40, 0.08);
       --ok-bg: #dceee3; --ok-ink: #214e36;
       --warn-bg: #f6e3dc; --warn-ink: #7c3b2d;
 
-      --p-core: #e6eef4;
-      --p-move: #e2efe9;
-      --p-ref: #ece7f4;
+      --p-core: #e2efe9;
+      --p-move: #ece7f4;
+      --p-ref: #e6eef4;
       --p-tone: #f5e9e2;
+    }
+    html[data-topic="core"] {
+      --outer: #e6eef4;
+      --aura-a: #c6d9e8;
+      --aura-b: #d6e6df;
+      --aura-c: #e2dced;
+      --accent: #3d6b8a;
+      --accent-soft: rgba(61, 107, 138, 0.14);
+    }
+    html[data-topic="move"] {
+      --outer: #ece8f4;
+      --aura-a: #d8d0ec;
+      --aura-b: #e8d5e0;
+      --aura-c: #d6e6df;
+      --accent: #6c5a94;
+      --accent-soft: rgba(108, 90, 148, 0.14);
+    }
+    html[data-topic="ref"] {
+      --outer: #e7f0ec;
+      --aura-a: #c5dfd4;
+      --aura-b: #d5e4ec;
+      --aura-c: #ece5d8;
+      --accent: #38715c;
+      --accent-soft: rgba(56, 113, 92, 0.14);
+    }
+    html[data-topic="tone"] {
+      --outer: #f4ebe5;
+      --aura-a: #ebd0be;
+      --aura-b: #e7d8e3;
+      --aura-c: #dce8e2;
+      --accent: #9c5b48;
+      --accent-soft: rgba(156, 91, 72, 0.14);
     }
     html[data-theme="dark"] {
       --outer: #141519;
@@ -274,13 +306,6 @@
   </div>
 
   <section class="view active" id="view-rules">
-    <a class="topbar" href="https://youtu.be/ro74ZX-bs1I?si=fc25yCEFjopIcNjO" target="_blank" rel="noopener" style="text-decoration:none; padding:14px 20px; border-radius:22px;">
-      <div>
-        <div class="sheet-tag">YouTube · Урок 3 (53:53)</div>
-        <div style="font-weight:800; font-size:15px;">Английский язык за 20 уроков. Экспресс курс. Урок 3</div>
-      </div>
-      <span class="pill active">▶ Открыть урок</span>
-    </a>
     <div class="sheet">
       <div class="bento">
         <div class="tile accent span-4">
@@ -537,15 +562,18 @@
       document.querySelectorAll('#legendBar .leg').forEach(x => x.classList.remove('active'));
       btn.classList.add('active');
       const grp = btn.dataset.grp;
+      if (grp === 'all') delete root.dataset.topic;
+      else root.dataset.topic = grp;
       renderRules(grp);
       document.getElementById('legendHint').textContent = grp === 'all'
-        ? 'Нажми на тему, чтобы подсветить её'
-        : `Показана тема: ${grpLabels[grp]}`;
+        ? 'Нажми на тему, чтобы сменить фон и подсветить её'
+        : `Тема и фон: ${grpLabels[grp]}`;
     };
   });
 
   function focusRuleById(id){
     openView('rules');
+    delete root.dataset.topic;
     renderRules('all');
     document.querySelectorAll('#legendBar .leg').forEach(x => x.classList.toggle('active', x.dataset.grp === 'all'));
     document.querySelectorAll('.tile.focus-topic').forEach(el => el.classList.remove('focus-topic'));
