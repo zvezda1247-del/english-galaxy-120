@@ -3,59 +3,28 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>English Galaxy · A0 Lesson 9</title>
+  <title>English Galaxy · Урок 9: Вопросы с to be</title>
   <style>
     :root {
-      --outer: #e5f0ed;
-      --aura-a: #c3e0d7;
-      --aura-b: #d8e5f2;
-      --aura-c: #f3dccb;
-      --sheet: #f8fbfa;
+      --outer: #f5efe6;
+      --aura-a: #ead3c8;
+      --aura-b: #d7e6de;
+      --aura-c: #dcd6ec;
+      --sheet: #fcfaf6;
       --card: #ffffff;
       --ink: #232428;
       --muted: #6b6e76;
-      --accent: #2f7363;
-      --accent-soft: rgba(47, 115, 99, 0.14);
-      --line: rgba(35, 36, 40, 0.08);
-      --ok-bg: #dceee3; --ok-ink: #214e36;
-      --warn-bg: #f6e3dc; --warn-ink: #7c3b2d;
-
-      --p-core: #e2f0ea;
-      --p-move: #e6eff5;
-      --p-ref: #f5eae2;
-      --p-tone: #ece7f5;
-    }
-    html[data-topic="core"] {
-      --outer: #e6eef4;
-      --aura-a: #c6d9e8;
-      --aura-b: #d6e6df;
-      --aura-c: #e2dced;
-      --accent: #3d6b8a;
-      --accent-soft: rgba(61, 107, 138, 0.14);
-    }
-    html[data-topic="move"] {
-      --outer: #ece8f4;
-      --aura-a: #d8d0ec;
-      --aura-b: #e8d5e0;
-      --aura-c: #d6e6df;
-      --accent: #6c5a94;
-      --accent-soft: rgba(108, 90, 148, 0.14);
-    }
-    html[data-topic="ref"] {
-      --outer: #e7f0ec;
-      --aura-a: #c5dfd4;
-      --aura-b: #d5e4ec;
-      --aura-c: #ece5d8;
-      --accent: #38715c;
-      --accent-soft: rgba(56, 113, 92, 0.14);
-    }
-    html[data-topic="tone"] {
-      --outer: #f4ebe5;
-      --aura-a: #ebd0be;
-      --aura-b: #e7d8e3;
-      --aura-c: #dce8e2;
       --accent: #9c5b48;
-      --accent-soft: rgba(156, 91, 72, 0.14);
+      --line: rgba(35, 36, 40, 0.09);
+      --ok-bg: #dceee3;
+      --ok-ink: #214e36;
+      --bad-bg: #f6d8dc;
+      --bad-ink: #7a2330;
+      --c-rose: #e7cfd4;
+      --c-sage: #d5e5dc;
+      --c-sky: #dae6f0;
+      --c-sand: #efe0d3;
+      --c-lav: #e1dbee;
     }
     html[data-theme="dark"] {
       --outer: #141519;
@@ -67,15 +36,16 @@
       --ink: #ececef;
       --muted: #9da2b0;
       --accent: #d99ba6;
-      --accent-soft: rgba(217, 155, 166, 0.16);
-      --line: rgba(236, 236, 239, 0.1);
-      --ok-bg: #263d32; --ok-ink: #bfe6cf;
-      --warn-bg: #422c29; --warn-ink: #f3c6bc;
-
-      --p-core: #232c38;
-      --p-move: #21322e;
-      --p-ref: #2b2638;
-      --p-tone: #352925;
+      --line: rgba(236, 236, 239, 0.12);
+      --ok-bg: #263d32;
+      --ok-ink: #bfe6cf;
+      --bad-bg: #4a232b;
+      --bad-ink: #f5b5c0;
+      --c-rose: #3b2a33;
+      --c-sage: #253630;
+      --c-sky: #25313d;
+      --c-sand: #382e28;
+      --c-lav: #2e293d;
     }
     * { box-sizing: border-box; }
     body {
@@ -83,731 +53,267 @@
       font-family: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
       color: var(--ink);
       background:
-        radial-gradient(circle at 12% 20%, var(--aura-a), transparent 45%),
-        radial-gradient(circle at 88% 30%, var(--aura-c), transparent 44%),
+        radial-gradient(circle at 12% 18%, var(--aura-a), transparent 45%),
+        radial-gradient(circle at 88% 28%, var(--aura-c), transparent 44%),
         radial-gradient(circle at 55% 92%, var(--aura-b), transparent 48%),
         var(--outer);
       padding: 24px 16px 72px;
-      transition: background .3s, color .25s;
     }
-    .page { max-width: 1020px; margin: 0 auto; display: grid; gap: 20px; }
-
+    .page { max-width: 980px; margin: 0 auto; display: grid; gap: 18px; }
     .topbar {
       background: color-mix(in srgb, var(--sheet) 92%, transparent);
       backdrop-filter: blur(10px);
-      border-radius: 26px; padding: 18px 22px;
-      display: flex; flex-wrap: wrap; gap: 12px; justify-content: space-between; align-items: center;
+      border-radius: 26px;
+      padding: 16px 20px;
+      display: flex; flex-wrap: wrap; gap: 10px;
+      justify-content: space-between; align-items: center;
       box-shadow: 0 18px 45px rgba(0,0,0,.08);
     }
-    html[data-theme="dark"] .topbar { box-shadow: 0 20px 50px rgba(0,0,0,.35); }
-    .brand-title { font-weight: 800; font-size: 20px; letter-spacing: -.02em; }
-    .brand-sub { font-size: 13px; color: var(--muted); }
-    .controls { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
+    .nav-group { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
     .pill {
       border: 1px solid var(--line); background: var(--card); color: var(--ink);
-      padding: 8px 14px; border-radius: 999px; font-size: 13px; font-weight: 700; cursor: pointer;
-      text-decoration: none; display: inline-flex; align-items: center; gap: 6px;
+      padding: 8px 14px; border-radius: 999px; font-size: 13px; font-weight: 700;
+      cursor: pointer; text-decoration: none; display: inline-flex; align-items: center; gap: 6px;
     }
     .pill.active { background: var(--accent); color: #fff; border-color: var(--accent); }
     html[data-theme="dark"] .pill.active { color: #17181c; }
-
     .sheet {
       background: var(--sheet); border-radius: 28px; padding: 22px;
-      box-shadow: 0 18px 45px rgba(0,0,0,.07);
+      box-shadow: 0 18px 45px rgba(0,0,0,.07); display: grid; gap: 16px;
     }
-    html[data-theme="dark"] .sheet { box-shadow: 0 22px 55px rgba(0,0,0,.34); }
-    .sheet-head { display: flex; justify-content: space-between; align-items: baseline; flex-wrap: wrap; gap: 8px; margin-bottom: 14px; }
-    .sheet-tag { font-size: 12px; font-weight: 800; text-transform: uppercase; letter-spacing: .08em; color: var(--accent); }
-
-    .legend { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 14px; }
-    .leg {
-      display: inline-flex; align-items: center; gap: 7px;
-      font-size: 12px; font-weight: 700; color: var(--ink);
-      background: var(--leg-bg, var(--card)); padding: 7px 13px; border-radius: 999px;
-      border: 1.5px solid transparent; cursor: pointer; transition: transform .15s, border-color .15s, box-shadow .15s;
+    .hero { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px; align-items: baseline; }
+    .badge { background: var(--c-sage); color: var(--ink); padding: 5px 12px; border-radius: 999px; font-size: 12px; font-weight: 800; }
+    h1 { margin: 0; font-size: 26px; letter-spacing: -.02em; }
+    .muted { color: var(--muted); font-size: 14px; line-height: 1.5; }
+    .tabs { display: flex; flex-wrap: wrap; gap: 8px; }
+    .view { display: none; gap: 14px; }
+    .view.active { display: grid; }
+    .search-row { display: flex; gap: 8px; flex-wrap: wrap; }
+    .search-row input {
+      flex: 1 1 260px; padding: 11px 14px; border-radius: 14px;
+      border: 1.5px solid var(--line); background: var(--card); color: var(--ink); font-size: 14px;
     }
-    .leg:hover { transform: translateY(-1px); }
-    .leg.active { border-color: var(--accent); box-shadow: 0 0 0 2px var(--accent-soft); }
-
-    .ai-box { display: grid; gap: 10px; }
-    .ai-row { display: flex; gap: 10px; flex-wrap: wrap; align-items: center; }
-    .ai-input {
-      flex: 1 1 280px; padding: 12px 16px; border-radius: 16px;
-      border: 1.5px solid var(--line); background: var(--card); color: var(--ink); font-size: 14.5px; outline: none;
+    .grid-2 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; }
+    @media (max-width: 720px) { .grid-2 { grid-template-columns: 1fr; } }
+    .card {
+      background: var(--card); border: 1.5px solid var(--line); border-radius: 20px;
+      padding: 16px; display: grid; gap: 8px; align-content: start;
     }
-    .ai-input:focus { border-color: var(--accent); }
-    .ai-result { background: var(--card); border: 1px solid var(--line); border-radius: 18px; padding: 14px 16px; display: none; gap: 10px; }
-    .ai-result.show { display: grid; }
-    .ai-item { padding: 10px 12px; border-radius: 14px; background: var(--sheet); border: 1px solid var(--line); display: grid; gap: 4px; }
-
-    .bento { display: grid; grid-template-columns: repeat(12, 1fr); gap: 12px; }
-    .tile {
-      background: var(--tile-bg, var(--card)); border-radius: 22px; padding: 18px;
-      border: 0; grid-column: span 6; transition: box-shadow .25s, transform .2s, opacity .2s; overflow: hidden;
-    }
-    .tile.span-4 { grid-column: span 4; }
-    .tile.span-5 { grid-column: span 5; }
-    .tile.span-6 { grid-column: span 6; }
-    .tile.span-7 { grid-column: span 7; }
-    .tile.span-8 { grid-column: span 8; }
-    .tile.span-12 { grid-column: span 12; }
-    .tile.accent { background: linear-gradient(150deg, #b8d8e8, #9bbad6); color: #1a222b; }
-    html[data-theme="dark"] .tile.accent { background: linear-gradient(150deg, #3c5b73, #2d4257); color: #f2f6fa; }
-
-    .tile.focus-topic { box-shadow: 0 0 0 3px var(--accent), 0 18px 40px rgba(184, 107, 119, 0.25); transform: translateY(-2px); }
-
-    .big-num { font-size: 42px; font-weight: 900; line-height: 1; letter-spacing: -.03em; }
-    .poster { width: 100%; border-radius: 16px; display: block; margin-bottom: 12px; }
-
-    .editorial-split {
-      display: grid; grid-template-columns: auto 1fr; gap: 24px; align-items: center;
-      font-size: clamp(20px, 2.8vw, 27px); line-height: 1.3; letter-spacing: -.02em; font-weight: 700; padding: 6px 4px;
-    }
-    .ed-left { display: flex; align-items: center; flex-wrap: wrap; gap: 10px; padding-right: 24px; border-right: 1px solid var(--line); }
-    .ed-right { font-weight: 700; }
-    .note-inline { display: inline-block; font-size: 12px; line-height: 1.25; font-weight: 600; color: var(--muted); max-width: 180px; }
-    .sticker {
-      display: inline-flex; align-items: center; gap: 6px; background: var(--accent); color: #fff;
-      font-size: 17px; padding: 4px 12px; border-radius: 999px; transform: rotate(-1.5deg);
-    }
-    html[data-theme="dark"] .sticker { color: #17181c; }
-
-    .desc { margin: 0 0 10px; font-size: 14px; color: var(--muted); line-height: 1.5; }
+    .card-tag { font-size: 11px; font-weight: 800; text-transform: uppercase; letter-spacing: .04em; color: var(--accent); }
+    .card-title { font-size: 17px; font-weight: 850; }
     .formula {
-      display: inline-block; font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
-      font-size: 12.5px; font-weight: 700; color: var(--ink);
-      background: rgba(255,255,255,.55); padding: 5px 10px; border-radius: 9px; margin-bottom: 10px;
+      background: var(--c-lav); padding: 8px 12px; border-radius: 12px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 13px;
     }
-    html[data-theme="dark"] .formula { background: rgba(255,255,255,.08); }
-
-    .ex-item {
-      display: flex; justify-content: space-between; align-items: center; gap: 10px;
-      padding: 8px 0; border-top: 1px dashed var(--line); font-size: 14px;
+    .ex-item { display: flex; justify-content: space-between; align-items: center; gap: 10px; padding: 8px 10px; border-radius: 12px; background: var(--sheet); }
+    .ex-en { font-weight: 750; }
+    .ex-ru { font-size: 13px; color: var(--muted); display: none; }
+    .ex-ru.open { display: block; }
+    .mini-btn {
+      border: 1px solid var(--line); background: var(--card); color: var(--ink);
+      border-radius: 999px; padding: 4px 10px; font-size: 12px; font-weight: 700; cursor: pointer; white-space: nowrap;
     }
-    .ex-item:first-of-type { border-top: 0; }
-
-    .ru {
-      cursor: pointer; display: inline-block; padding: 2px 8px; border-radius: 7px;
-      background: rgba(255,255,255,.65); color: var(--ink); transition: background .15s, color .15s;
-    }
-    html[data-theme="dark"] .ru { background: rgba(255,255,255,.12); }
-    body.hide-ru .ru:not(.revealed) {
-      background: rgba(35,36,40,.08); color: transparent; user-select: none; min-width: 28px; text-align: center;
-    }
-    html[data-theme="dark"] body.hide-ru .ru:not(.revealed) { background: rgba(255,255,255,.1); }
-    body.hide-ru .ru:not(.revealed)::after {
-      content: '·'; color: var(--muted); font-size: 15px; font-weight: 900; margin-left: -17px;
-    }
-
-    .speak {
-      border: 0; background: var(--accent-soft); color: var(--accent);
-      padding: 6px 12px; border-radius: 10px; font-weight: 800; font-size: 12px; cursor: pointer; flex: 0 0 auto;
-    }
-    .speak.playing { background: var(--accent); color: #fff; }
-    details.ts { margin-top: 8px; }
-    details.ts summary { cursor: pointer; font-size: 12px; color: var(--muted); font-weight: 700; }
-    details.ts a { display: inline-block; margin-top: 5px; font-size: 12px; color: var(--accent); font-weight: 700; text-decoration: none; }
-
-    /* Мемы: белая/тёмная карточка с обводкой, внутри розовый и зелёный */
-    .meme-tile {
-      background: var(--card);
-      border-radius: 22px;
-      padding: 18px;
-      border: 1.5px solid var(--line);
-      display: grid;
-      gap: 10px;
-    }
-    html[data-theme="dark"] .meme-tile {
-      background: var(--card);
-      border-color: rgba(236, 236, 239, 0.16);
-    }
-
-    .comic-pair { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
-    .comic-box { border-radius: 16px; padding: 14px; border: 1px solid rgba(0,0,0,.08); }
-    .comic-box.bad { background: #f8d2d9; color: #731d32; }
-    .comic-box.good { background: #c8edd8; color: #164b30; }
-    html[data-theme="dark"] .comic-box.bad { background: #5e2433; color: #ffd6e0; border-color: rgba(255,255,255,.12); }
-    html[data-theme="dark"] .comic-box.good { background: #1e523a; color: #c8f7de; border-color: rgba(255,255,255,.12); }
-    .comic-lbl { font-size: 11px; font-weight: 900; text-transform: uppercase; letter-spacing: .06em; opacity: .82; }
-    .comic-txt { font-size: 15px; font-weight: 850; margin-top: 5px; }
-
-    .bar-wrap { height: 8px; background: var(--line); border-radius: 999px; overflow: hidden; margin-bottom: 14px; }
-    .bar-fill { height: 100%; width: 3.3%; background: var(--accent); transition: width .25s; }
-
-    .quiz-meta-row { display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap; margin-bottom: 10px; }
-    .q-counter { font-size: 13px; font-weight: 800; color: var(--muted); }
-    .quiz-dots { display: flex; gap: 6px; flex-wrap: wrap; margin-bottom: 14px; }
-    .q-dot {
-      width: 30px; height: 30px; border-radius: 999px; border: 1px solid var(--line);
-      background: var(--card); color: var(--ink); font-size: 12px; font-weight: 700; cursor: pointer;
-    }
-    .q-dot.current { border-color: var(--accent); box-shadow: 0 0 0 2px var(--accent-soft); }
-    .q-dot.ok { background: var(--ok-bg); color: var(--ok-ink); border-color: transparent; }
-    .q-dot.bad { background: var(--warn-bg); color: var(--warn-ink); border-color: transparent; }
-
-    .opts { display: grid; gap: 9px; margin-top: 12px; }
+    .meme-punch { font-size: 15px; font-weight: 700; }
+    .quiz-box { background: var(--card); border: 1.5px solid var(--line); border-radius: 22px; padding: 20px; display: grid; gap: 14px; }
+    .opts { display: grid; gap: 8px; }
     .opt {
       text-align: left; padding: 12px 14px; border-radius: 14px;
-      border: 1.5px solid var(--line); background: var(--card); color: var(--ink);
-      font-weight: 700; font-size: 14.5px; cursor: pointer;
+      border: 1.5px solid var(--line); background: var(--sheet); color: var(--ink);
+      font-size: 14px; font-weight: 650; cursor: pointer;
     }
-    .opt.ok { background: var(--ok-bg); color: var(--ok-ink); border-color: transparent; }
-    .opt.bad { background: var(--warn-bg); color: var(--warn-ink); border-color: transparent; }
-    .words { display: flex; flex-wrap: wrap; gap: 8px; min-height: 44px; padding: 10px; border-radius: 14px; border: 1.5px dashed var(--line); margin: 10px 0; }
-    .w { border: 1px solid var(--accent); background: var(--card); color: var(--ink); padding: 6px 11px; border-radius: 10px; font-weight: 700; cursor: pointer; }
-    .blank-input {
-      width: 100%; max-width: 340px; padding: 11px 14px; border-radius: 12px;
-      border: 1.5px solid var(--line); background: var(--card); color: var(--ink); font-size: 15px; font-weight: 700;
-    }
-    .fb { margin-top: 12px; padding: 12px 14px; border-radius: 14px; font-size: 14px; display: none; font-weight: 600; }
-    .fb.show { display: block; }
-
-    .summary-box { background: var(--card); border-radius: 22px; padding: 22px; border: 1px solid var(--line); display: grid; gap: 14px; }
-    .score-num { font-size: 36px; font-weight: 900; line-height: 1.1; }
-    .mistake-card { padding: 12px 14px; border-radius: 14px; background: var(--sheet); border: 1px solid var(--line); border-left: 4px solid var(--accent); display: grid; gap: 4px; }
-
-    .toast {
-      position: fixed; bottom: 18px; right: 18px; background: var(--ink); color: var(--sheet);
-      padding: 9px 14px; border-radius: 12px; font-size: 12.5px; opacity: 0; pointer-events: none; transition: opacity .2s;
-    }
-    .toast.show { opacity: 1; }
-
-    .view { display: none; }
-    .view.active { display: grid; gap: 20px; }
-    @media (max-width: 820px) {
-      .tile, .tile.span-4, .tile.span-5, .tile.span-6, .tile.span-7, .tile.span-8, .meme-tile { grid-column: span 12; }
-      .comic-pair { grid-template-columns: 1fr; }
-      .editorial-split { grid-template-columns: 1fr; gap: 14px; }
-      .ed-left { padding-right: 0; border-right: 0; }
-    }
+    .opt.ok { background: var(--ok-bg); color: var(--ok-ink); border-color: var(--ok-ink); }
+    .opt.bad { background: var(--bad-bg); color: var(--bad-ink); border-color: var(--bad-ink); }
+    .feedback { padding: 12px 14px; border-radius: 14px; background: var(--c-sand); font-size: 13.5px; display: none; }
+    .feedback.show { display: block; }
   </style>
 </head>
-<body class="hide-ru">
+<body>
 <div class="page">
   <div class="topbar">
-    <div>
-      <div class="brand-title">English Galaxy · А0 Урок 9</div>
+    <div class="nav-group">
+      <a class="pill" href="index.html">← Все уроки</a>
+      <a class="pill" href="lesson-8.html">← Урок 8</a>
+      <a class="pill" href="lesson-10.html">Урок 10 →</a>
     </div>
-    <div class="controls">
-      <a class="pill" href="index.html">← Все 120 уроков</a>
-      <a class="pill" href="https://youtu.be/hoX01bAGNko?si=1OEL4-PyWFFnwKmP" target="_blank" rel="noopener">▶ Смотреть урок 9</a>
-      <button class="pill active" id="hideRuBtn">· Показать все</button>
-      <button class="pill" id="rateBtn">🔊 1.0x</button>
-      <button class="pill" id="themeBtn">Тема</button>
+    <div class="nav-group">
+      <button class="pill" id="themeBtn">🌙 Тёмная</button>
     </div>
   </div>
 
-  <div class="topbar" style="padding:10px 14px; border-radius:20px;">
-    <div class="controls" id="nav">
-      <button class="pill active" data-v="rules">Правила</button>
-      <button class="pill" data-v="memes">Мемы и приколы</button>
-      <button class="pill" data-v="tests">Тесты</button>
+  <div class="sheet">
+    <div class="hero">
+      <div>
+        <span class="badge">A0 · Урок 9</span>
+        <h1>Урок 9 · Вопросы с to be</h1>
+        <div class="muted">Am I, are you, is he/she/it, профессии с артиклем, or not и краткие ответы.</div>
+      </div>
     </div>
+
+    <div class="tabs">
+      <button class="pill active" data-tab="rules">Правила</button>
+      <button class="pill" data-tab="memes">Мемы и приколы</button>
+      <button class="pill" data-tab="quiz">Тесты</button>
+    </div>
+
+    <section class="view active" id="view-rules">
+      <div class="search-row">
+        <input id="searchInput" type="search" placeholder="Поиск по правилам, формулам и примерам урока 9..." />
+        <button class="pill" id="toggleAllRuBtn">Показать/скрыть переводы</button>
+      </div>
+      <div class="grid-2" id="rulesGrid"></div>
+    </section>
+
+    <section class="view" id="view-memes">
+      <div class="grid-2" id="memesGrid"></div>
+    </section>
+
+    <section class="view" id="view-quiz">
+      <div class="quiz-box" id="quizBox"></div>
+    </section>
   </div>
-
-  <section class="view active" id="view-rules">
-    <div class="sheet">
-      <div class="bento">
-        <div class="tile accent span-4">
-          <div class="big-num">BE?</div>
-          <div style="margin-top:8px; font-weight:800; font-size:17px;">Вопросы с to be</div>
-          <p style="margin:10px 0 0; font-size:13px; opacity:.9;">Am I, are you, is he/she/it, are we/they, профессии, or not и краткие ответы.</p>
-        </div>
-        <div class="tile span-8" style="--tile-bg:var(--p-core);">
-          <svg class="poster" viewBox="0 0 640 120">
-            <defs><linearGradient id="l9" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#c2dfd5"/><stop offset="55%" stop-color="#d3e3f2"/><stop offset="100%" stop-color="#f0d7c6"/></linearGradient></defs>
-            <rect width="640" height="120" fill="url(#l9)"/>
-            <text x="28" y="50" fill="#1e2026" font-size="24" font-weight="900">Are you ready or not? · Yes, I am</text>
-            <text x="28" y="84" fill="#2c303a" font-size="14" font-weight="700">Нажми на «·» у строки — откроется перевод только этого примера</text>
-          </svg>
-          <div class="ex-item"><span><b>Is it far from here?</b> — <span class="ru">это далеко отсюда?</span></span><button class="speak" data-speak="Is it far from here?">🔊</button></div>
-        </div>
-      </div>
-    </div>
-
-    <div class="sheet ai-box">
-      <div class="sheet-head" style="margin-bottom:0;">
-        <span class="sheet-tag">Спросить по правилам урока</span>
-        <span class="brand-sub">Поиск по правилам, формулам и примерам урока 9</span>
-      </div>
-      <div class="ai-row">
-        <input class="ai-input" id="aiQuery" type="text" placeholder="Например: are you, am i, is he, profession, really, or not, yes, far..." />
-        <button class="pill active" id="aiAskBtn">Найти ответ</button>
-      </div>
-      <div class="ai-result" id="aiResult"></div>
-    </div>
-
-    <div class="sheet">
-      <div class="editorial-split">
-        <div class="ed-left">
-          <span>В уроке</span>
-          <span class="sticker">8 правил</span>
-          <span class="note-inline">Формы to be, отрицания, вопросы и связки речи.</span>
-        </div>
-        <div class="ed-right">
-          Главный трюк: в вопросе без глагола выноси <b>Am / Is / Are</b> перед подлежащим.
-        </div>
-      </div>
-    </div>
-
-    <div class="sheet">
-      <div class="sheet-head">
-        <span class="sheet-tag">Правила по пастельным связям</span>
-        <span class="brand-sub" id="legendHint">Нажми на тему, чтобы подсветить её</span>
-      </div>
-      <div class="legend" id="legendBar">
-        <button class="leg active" data-grp="all">Все темы</button>
-        <button class="leg" data-grp="core" style="--leg-bg:var(--p-core)">Формы вопроса</button>
-        <button class="leg" data-grp="move" style="--leg-bg:var(--p-move)">Места и время</button>
-        <button class="leg" data-grp="ref" style="--leg-bg:var(--p-ref)">Артикли и сравнение</button>
-        <button class="leg" data-grp="tone" style="--leg-bg:var(--p-tone)">Усиление и ответы</button>
-      </div>
-      <div class="bento" id="rulesBento"></div>
-    </div>
-  </section>
-
-  <section class="view" id="view-memes">
-    <div class="sheet">
-      <div class="sheet-head"><span class="sheet-tag">Мемы и приколы урока 9</span><span class="brand-sub">Было / Как надо</span></div>
-      <div class="bento" id="memesBento"></div>
-    </div>
-  </section>
-
-  <section class="view" id="view-tests">
-    <div class="sheet">
-      <div class="bar-wrap"><div class="bar-fill" id="barFill"></div></div>
-
-      <div id="quizStage">
-        <div class="quiz-meta-row">
-          <div class="q-counter" id="qCounter">Вопрос 1 / 30</div>
-          <div style="display:flex;gap:8px;align-items:center;">
-            <button class="pill" id="qPrev">← Назад</button>
-            <button class="speak" id="qSpeak">🔊 Послушать фразу</button>
-          </div>
-        </div>
-        <div class="quiz-dots" id="quizDots"></div>
-        <h2 id="qTitle" style="margin:0 0 8px;"></h2>
-        <p class="desc" id="qHint"></p>
-        <div id="qBody"></div>
-        <div class="fb" id="qFb"></div>
-        <div style="display:flex;gap:8px;margin-top:14px;flex-wrap:wrap;">
-          <button class="pill active" id="qNext">Следующий вопрос</button>
-          <button class="pill" id="qReset">Начать заново</button>
-        </div>
-      </div>
-
-      <div id="quizSummary" style="display:none;"></div>
-    </div>
-  </section>
 </div>
 
-<div class="toast" id="toast"></div>
-
 <script>
-  const VID = 'https://youtu.be/hoX01bAGNko';
-
-  function makeScene(theme, title, sub) {
-    const pal = {
-      core:['#9db4c8','#c7d7e6','🧩'],
-      move:['#9fc2b5','#cfe3da','🚫'],
-      ref:['#b8aed4','#dcd5ee','💬'],
-      tone:['#d9b4a3','#eed8cc','✨']
-    };
-    const [c1,c2,ico] = pal[theme] || pal.core;
-    return `<svg class="poster" viewBox="0 0 420 82"><defs><linearGradient id="g3_${theme}_${title.length}" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="${c1}"/><stop offset="100%" stop-color="${c2}"/></linearGradient></defs><rect width="420" height="82" fill="url(#g3_${theme}_${title.length})"/><circle cx="378" cy="41" r="25" fill="rgba(255,255,255,.35)"/><text x="378" y="50" font-size="21" text-anchor="middle">${ico}</text><text x="16" y="38" fill="#1d2026" font-size="18" font-weight="900">${title}</text><text x="16" y="64" fill="#323741" font-size="12" font-weight="700">${sub}</text></svg>`;
-  }
-
-  const RULES = [
-    { id:'r1', grp:'core', span:'span-6', title:'Are you + состояние / место', sub:'вопрос к ты / вы', desc:'Когда нет глагола, начинаем вопрос с Are you; now и today ставим в конец.', formula:'Are you + adj / from / at ... + now/today?', sec:62, ts:'01:02',
-      ex:[['Are you here?','ты здесь?'],['Are you busy today?','ты сегодня занят?'],['Are you at work now?','ты сейчас на работе?']] },
-    { id:'r2', grp:'core', span:'span-6', title:'Am I + ...', sub:'вопрос к себе', desc:'Для вопроса о себе используем форму Am I.', formula:'Am I + adj / in the right place?', sec:435, ts:'07:15',
-      ex:[['Am I right?','я прав?'],['Am I in the right place?','я в правильном месте?']] },
-    { id:'r3', grp:'core', span:'span-6', title:'Is he / she / it + ...', sub:'единственное число', desc:'Для he, she и it в вопросе ставим is перед подлежащим.', formula:'Is he/she/it + ...?', sec:516, ts:'08:36',
-      ex:[['Is he your friend?','он твой друг?'],['Is she married?','она замужем?'],['Is it free?','это бесплатно?']] },
-    { id:'r4', grp:'core', span:'span-6', title:'Are we / you / they + ...', sub:'множественное число', desc:'Для we, you и they в вопросе ставим are перед подлежащим.', formula:'Are we/you/they + ...?', sec:875, ts:'14:35',
-      ex:[['Are we here?','мы здесь?'],['Are they together?','они вместе?'],['Are they married?','они женаты?']] },
-    { id:'r5', grp:'move', span:'span-12', title:'Комнаты, места и расстояние', sub:'in the kitchen, from here', desc:'Запоминаем устойчивые фразы места в вопросах.', formula:'in the kitchen / bathroom · far from here', sec:646, ts:'10:46',
-      ex:[['Is she in the kitchen?','она на кухне?'],['Is she in the bathroom?','она в ванной?'],['Is it far from here?','это далеко отсюда?']] },
-    { id:'r6', grp:'ref', span:'span-6', title:'Профессии с артиклем a / an', sub:'бизнесмен, учитель, студент', desc:'Перед профессией в единственном числе в вопросе не забываем артикль.', formula:'Is he/she a + profession?', sec:1013, ts:'16:53',
-      ex:[['Is he a businessman?','он бизнесмен?'],['Is she a teacher?','она учитель?'],['Are you a student?','ты студент?']] },
-    { id:'r7', grp:'ref', span:'span-6', title:'Сравнения и enough', sub:'cheaper, better, enough', desc:'В вопросах с to be легко спрашиваем о цене, качестве и достаточности.', formula:'Is it cheaper / better / enough?', sec:782, ts:'13:02',
-      ex:[['Is it cheaper?','это дешевле?'],['Is it better?','это лучше?'],['Is it enough?','этого достаточно?']] },
-    { id:'r8', grp:'tone', span:'span-12', title:'Really, or not и краткие ответы', sub:'уточнение и ответы да/нет', desc:'Усиливаем вопрос через really, добавляем or not и отвечаем кратко без инверсии.', formula:'Are/Is ... really? · ... or not? · Yes, I am / No, it isn't', sec:1123, ts:'18:43',
-      ex:[['Are you really sure?','ты действительно уверен?'],['Are you ready or not?','ты готов или нет?'],['Yes, I am / No, I'm not','да / нет'],['Yes, it is / No, it isn't','да / нет']] }
-  ];
-
-  const MEMES = [
-    { bad:'You are here?', good:'Are you here?', note:'В вопросе to be стоит перед подлежащим.' },
-    { bad:'Is he businessman?', good:'Is he a businessman?', note:'Перед профессией нужен артикль a.' },
-    { bad:'Are you now at home?', good:'Are you at home now?', note:'Now обычно ставится в конце.' },
-    { bad:'Is it cheap or no?', good:'Is it cheap or not?', note:'Устойчивый хвост вопроса — or not.' },
-    { bad:'Yes, am I.', good:'Yes, I am.', note:'В кратком ответе порядок прямой.' },
-    { bad:'No, it not.', good:"No, it isn't.", note:'Краткий отрицательный ответ — No, it isn't.' },
-    { bad:'Is really it important?', good:'Is it really important?', note:'Really стоит после подлежащего it.' },
-    { bad:'Are you today busy?', good:'Are you busy today?', note:'Today ставим в конце фразы.' }
-  ];
-
-  const QUESTIONS = [
-    { title:'«Ты здесь?». Выбери вариант:', hint:'Вопрос к you.', type:'mc', opts:['Are you here?','You are here?','Do you here?'], ans:0, speak:'Are you here?', why:'Are you here?' },
-    { title:'«Я прав?».', hint:'Вопрос к I.', type:'mc', opts:['Am I right?','Are I right?','I am right?'], ans:0, speak:'Am I right?', why:'Am I right?' },
-    { title:'___ he your friend?', hint:'Единственное число.', type:'gap', ans:'Is', speak:'Is he your friend?', why:'Is he your friend?' },
-    { title:'Собери: «Ты сейчас на работе?»', hint:'Now в конце.', type:'pz', words:['now','work','at','you','Are'], ans:['Are','you','at','work','now'], speak:'Are you at work now?', why:'Now в конце.' },
-    { title:'«Она замужем?».', hint:'Вопрос к she.', type:'mc', opts:['Is she married?','Are she married?','Does she married?'], ans:0, speak:'Is she married?', why:'Is she married?' },
-    { title:'Is she in the ___?', hint:'«Кухне».', type:'gap', ans:'kitchen', speak:'Is she in the kitchen?', why:'In the kitchen.' },
-    { title:'«Он бизнесмен?».', hint:'Артикль перед профессией.', type:'mc', opts:['Is he a businessman?','Is he businessman?','Are he a businessman?'], ans:0, speak:'Is he a businessman?', why:'Is he a businessman?' },
-    { title:'Собери: «Ты студент?»', hint:'A student.', type:'pz', words:['student','a','you','Are'], ans:['Are','you','a','student'], speak:'Are you a student?', why:'Are you a student?' },
-    { title:'Is it ___?', hint:'«Дешевле».', type:'gap', ans:'cheaper', speak:'Is it cheaper?', why:'Is it cheaper?' },
-    { title:'«Этого достаточно?».', hint:'Enough.', type:'mc', opts:['Is it enough?','Are it enough?','It is enough?'], ans:0, speak:'Is it enough?', why:'Is it enough?' },
-    { title:'Are they ___?', hint:'«Вместе».', type:'gap', ans:'together', speak:'Are they together?', why:'Are they together?' },
-    { title:'Собери: «Ты действительно уверен?»', hint:'Really sure.', type:'pz', words:['sure','really','you','Are'], ans:['Are','you','really','sure'], speak:'Are you really sure?', why:'Are you really sure?' },
-    { title:'«Ты готов или нет?».', hint:'Or not.', type:'mc', opts:['Are you ready or not?','Are you ready or no?','You ready or not?'], ans:0, speak:'Are you ready or not?', why:'Are you ready or not?' },
-    { title:'Is it ___ from here?', hint:'«Далеко».', type:'gap', ans:'far', speak:'Is it far from here?', why:'Far from here.' },
-    { title:'Yes, I ___.', hint:'Краткий ответ.', type:'gap', ans:'am', speak:'Yes, I am.', why:'Yes, I am.' },
-    { title:'Собери: «Это важно?»', hint:'Is it important?', type:'pz', words:['important','it','Is'], ans:['Is','it','important'], speak:'Is it important?', why:'Is it important?' },
-    { title:'No, it ___.', hint:'Краткий отрицательный ответ.', type:'gap', ans:"isn't", speak:"No, it isn't.", why:"No, it isn't." },
-    { title:'«Она в ванной?».', hint:'In the bathroom.', type:'mc', opts:['Is she in the bathroom?','Are she in the bathroom?','She is in the bathroom?'], ans:0, speak:'Is she in the bathroom?', why:'Is she in the bathroom?' },
-    { title:'Are you busy ___?', hint:'«Сегодня».', type:'gap', ans:'today', speak:'Are you busy today?', why:'Today в конце.' },
-    { title:'Собери: «Мы в правильном месте?»', hint:'In the right place.', type:'pz', words:['place','right','the','in','we','Are'], ans:['Are','we','in','the','right','place'], speak:'Are we in the right place?', why:'Are we in the right place?' },
-    { title:'«Это лучше?».', hint:'Better.', type:'mc', opts:['Is it better?','Is it gooder?','Are it better?'], ans:0, speak:'Is it better?', why:'Is it better?' },
-    { title:'Is he a ___?', hint:'«Директор».', type:'gap', ans:'director', speak:'Is he a director?', why:'Is he a director?' },
-    { title:'Are we ___?', hint:'«Здесь».', type:'gap', ans:'here', speak:'Are we here?', why:'Are we here?' },
-    { title:'Собери: «Это интересно или нет?»', hint:'Or not.', type:'pz', words:['not','or','interesting','it','Is'], ans:['Is','it','interesting','or','not'], speak:'Is it interesting or not?', why:'Is it interesting or not?' },
-    { title:'«Ты из Англии?».', hint:'From England.', type:'mc', opts:['Are you from England?','Are you of England?','Is you from England?'], ans:0, speak:'Are you from England?', why:'Are you from England?' },
-    { title:'Is it really ___?', hint:'«Важно».', type:'gap', ans:'important', speak:'Is it really important?', why:'Is it really important?' },
-    { title:'Собери: «Они женаты?»', hint:'Are they married?', type:'pz', words:['married','they','Are'], ans:['Are','they','married'], speak:'Are they married?', why:'Are they married?' },
-    { title:'No, I ___.', hint:'«Нет, я не уверен» (кратко).', type:'gap', ans:"'m not", speak:"No, I'm not.", why:"No, I'm not." },
-    { title:'«Это бесплатно?».', hint:'Free.', type:'mc', opts:['Is it free?','Are it free?','Is it freely?'], ans:0, speak:'Is it free?', why:'Is it free?' },
-    { title:'Are you ___?', hint:'«Свободен».', type:'gap', ans:'free', speak:'Are you free?', why:'Are you free?' }
-  ];
+  const RULES = [{"tag": "Порядок слов", "title": "Инверсия с to be", "formula": "Am / Is / Are + подлежащее + ...?", "note": "В вопросе форма to be выносится перед подлежащим.", "examples": [{"en": "Are you ready?", "ru": "Ты готов(а)?"}, {"en": "Is he at work?", "ru": "Он на работе?"}]}, {"tag": "Профессии", "title": "Артикль a/an в вопросах", "formula": "Is he/she a/an + профессия?", "note": "В единственном числе перед профессией ставим a или an.", "examples": [{"en": "Is she a doctor?", "ru": "Она врач?"}, {"en": "Are you a student?", "ru": "Ты студент?"}]}, {"tag": "Альтернатива", "title": "Вопросы с or not", "formula": "Are you busy or not?", "note": "Уточнение «или нет» ставится в конце.", "examples": [{"en": "Is it right or not?", "ru": "Это правильно или нет?"}]}, {"tag": "Ответы", "title": "Краткие ответы", "formula": "Yes, I am. / No, he isn't.", "note": "В коротком утвердительном ответе не сокращаем: Yes, I am.", "examples": [{"en": "Yes, I am.", "ru": "Да."}, {"en": "No, they aren't.", "ru": "Нет."}]}];
+  const MEMES = [{"tag": "Мем", "en": "Are you awake or just buffering?", "ru": "Ты проснулся или просто буферизуешься?"}, {"tag": "Мем", "en": "Is coffee a vegetable? No, it's not.", "ru": "Кофе — это овощ? Нет."}];
+  const QUIZ = [{"q": "Как правильно задать вопрос: ___ a teacher?", "options": ["Do she", "Is she", "Are she"], "answer": 1, "explain": "Для she нужен глагол to be в форме is."}, {"q": "Краткий ответ на Are you ready? (да)", "options": ["Yes, I'm.", "Yes, I am.", "Yes, I do."], "answer": 1, "explain": "В кратких утвердительных ответах форма to be не сокращается."}, {"q": "Какой артикль нужен: Is he ___ engineer?", "options": ["a", "an", "без артикля"], "answer": 1, "explain": "Перед гласным звуком в engineer ставим an."}];
 
   const root = document.documentElement;
-  const savedTheme = localStorage.getItem('eg_bento_theme') || (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
-  function setTheme(t){ root.dataset.theme=t; localStorage.setItem('eg_bento_theme',t); document.getElementById('themeBtn').textContent=t==='dark'?'☀️ Светлая':'🌙 Тёмная'; }
+  const savedTheme = localStorage.getItem("eg_bento_theme") || (matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
+  function setTheme(t) {
+    root.dataset.theme = t;
+    localStorage.setItem("eg_bento_theme", t);
+    document.getElementById("themeBtn").textContent = t === "dark" ? "☀️ Светлая" : "🌙 Тёмная";
+  }
   setTheme(savedTheme);
-  document.getElementById('themeBtn').onclick = () => setTheme(root.dataset.theme==='dark'?'light':'dark');
+  document.getElementById("themeBtn").onclick = () => setTheme(root.dataset.theme === "dark" ? "light" : "dark");
 
-  const hideBtn = document.getElementById('hideRuBtn');
-  function syncHideBtn(){
-    const hidden = document.body.classList.contains('hide-ru');
-    hideBtn.textContent = hidden ? '· Показать все' : '· Скрыть все';
-    hideBtn.classList.toggle('active', hidden);
-  }
-  hideBtn.onclick = () => {
-    const hidden = document.body.classList.toggle('hide-ru');
-    if (!hidden) document.querySelectorAll('.ru.revealed').forEach(el => el.classList.remove('revealed'));
-    syncHideBtn();
-  };
-  document.addEventListener('click', e => {
-    const ru = e.target.closest('.ru');
-    if (ru && document.body.classList.contains('hide-ru')) ru.classList.toggle('revealed');
-  });
-
-  let rate = 1.0;
-  document.getElementById('rateBtn').onclick = () => { rate = rate===1.0?0.82:1.0; document.getElementById('rateBtn').textContent=`🔊 ${rate.toFixed(2)}x`; };
-  function showToast(msg){ const el=document.getElementById('toast'); el.textContent=msg; el.classList.add('show'); clearTimeout(el._t); el._t=setTimeout(()=>el.classList.remove('show'),2000); }
-
-  function speakText(txt, btn){
-    if(!txt) return;
-    if(!('speechSynthesis' in window)){ showToast('Озвучка недоступна'); return; }
-    try {
-      speechSynthesis.cancel();
-      const u = new SpeechSynthesisUtterance(txt);
-      const voices = speechSynthesis.getVoices ? speechSynthesis.getVoices() : [];
-      const en = voices.find(v => /^en/i.test(v.lang));
-      if (en) u.voice = en;
-      u.lang = 'en-US'; u.rate = rate;
-      if (btn) btn.classList.add('playing');
-      u.onend = u.onerror = () => { if (btn) btn.classList.remove('playing'); };
-      speechSynthesis.speak(u);
-      showToast('🔊 ' + txt);
-    } catch { showToast('Не удалось запустить озвучку'); }
-  }
-  if ('speechSynthesis' in window && speechSynthesis.onvoiceschanged !== undefined) {
-    speechSynthesis.onvoiceschanged = () => speechSynthesis.getVoices();
-  }
-  document.addEventListener('click', e => { const btn = e.target.closest('[data-speak]'); if (btn) speakText(btn.dataset.speak, btn); });
-
-  const grpVar = { core:'var(--p-core)', move:'var(--p-move)', ref:'var(--p-ref)', tone:'var(--p-tone)' };
-  const grpLabels = { core:'Формы вопроса', move:'Места и время', ref:'Артикли и сравнение', tone:'Усиление и ответы' };
-  const bento = document.getElementById('rulesBento');
-  let focusTimer = null;
-
-  function renderRules(filterGrp = 'all'){
-    const list = filterGrp === 'all' ? RULES : RULES.filter(r => r.grp === filterGrp);
-    bento.innerHTML = '';
-    list.forEach(r => {
-      const bg = grpVar[r.grp] || 'var(--p-tone)';
-      const card = document.createElement('div');
-      card.className = `tile ${r.span}`;
-      card.dataset.id = r.id;
-      card.dataset.grp = r.grp;
-      card.style.setProperty('--tile-bg', bg);
-      card.innerHTML = `
-        ${makeScene(r.grp, r.title, r.sub)}
-        <p class="desc">${r.desc}</p>
-        <div class="formula">${r.formula}</div>
-        ${r.ex.map(([en,ru])=>`<div class="ex-item"><span><b>${en}</b> — <span class="ru">${ru}</span></span><button class="speak" data-speak="${en.replace(/"/g,'&quot;')}">🔊</button></div>`).join('')}
-        <details class="ts"><summary>▸ видео</summary><a href="${VID}&t=${r.sec}s" target="_blank" rel="noopener">Открыть на ${r.ts} ↗</a></details>
-      `;
-      bento.appendChild(card);
-    });
+  function speak(text) {
+    if (!("speechSynthesis" in window)) return;
+    window.speechSynthesis.cancel();
+    const u = new SpeechSynthesisUtterance(text);
+    u.lang = "en-US";
+    u.rate = 0.95;
+    window.speechSynthesis.speak(u);
   }
 
-  document.querySelectorAll('#legendBar .leg').forEach(btn => {
+  document.querySelectorAll(".tabs .pill").forEach(btn => {
     btn.onclick = () => {
-      document.querySelectorAll('#legendBar .leg').forEach(x => x.classList.remove('active'));
-      btn.classList.add('active');
-      const grp = btn.dataset.grp;
-      if (grp === 'all') delete root.dataset.topic;
-      else root.dataset.topic = grp;
-      renderRules(grp);
-      document.getElementById('legendHint').textContent = grp === 'all'
-        ? 'Нажми на тему, чтобы сменить фон и подсветить её'
-        : `Тема и фон: ${grpLabels[grp]}`;
+      document.querySelectorAll(".tabs .pill").forEach(b => b.classList.remove("active"));
+      document.querySelectorAll(".view").forEach(v => v.classList.remove("active"));
+      btn.classList.add("active");
+      document.getElementById("view-" + btn.dataset.tab).classList.add("active");
     };
   });
 
-  function focusRuleById(id){
-    openView('rules');
-    delete root.dataset.topic;
-    renderRules('all');
-    document.querySelectorAll('#legendBar .leg').forEach(x => x.classList.toggle('active', x.dataset.grp === 'all'));
-    document.querySelectorAll('.tile.focus-topic').forEach(el => el.classList.remove('focus-topic'));
-    const card = bento.querySelector(`.tile[data-id="${id}"]`);
-    if (card) {
-      card.classList.add('focus-topic');
-      card.scrollIntoView({ behavior:'smooth', block:'center' });
-      clearTimeout(focusTimer);
-      focusTimer = setTimeout(() => card.classList.remove('focus-topic'), 2600);
-    }
-  }
-
-  function norm(s){ return (s||'').toLowerCase().replace(/[^a-zа-яё0-9\s'-]/gi,' ').replace(/\s+/g,' ').trim(); }
-
-  function runAiQuery(){
-    const raw = document.getElementById('aiQuery').value.trim();
-    const box = document.getElementById('aiResult');
-    if (!raw) { box.classList.remove('show'); box.innerHTML = ''; return; }
-    const tokens = norm(raw).split(' ').filter(t => t.length >= 2);
-    const scored = RULES.map(r => {
-      const hay = norm(`${r.title} ${r.sub} ${r.desc} ${r.formula} ${r.ex.flat().join(' ')}`);
-      let score = 0;
-      for (const t of tokens) if (hay.includes(t)) score += t.length >= 4 ? 3 : 1;
-      return { r, score };
-    }).filter(x => x.score > 0).sort((a,b) => b.score - a.score).slice(0, 2);
-
-    box.classList.add('show');
-    if (!scored.length) {
-      box.innerHTML = `<div class="ai-item"><b>Совпадений не найдено</b><span class="brand-sub">Попробуй: <i>am</i>, <i>is</i>, <i>are</i>, <i>isn't</i>, <i>where</i>.</span></div>`;
+  const rulesGrid = document.getElementById("rulesGrid");
+  let allRuOpen = false;
+  function renderRules(filter = "") {
+    const q = filter.trim().toLowerCase();
+    rulesGrid.innerHTML = "";
+    const filtered = RULES.filter(r =>
+      !q ||
+      r.title.toLowerCase().includes(q) ||
+      r.formula.toLowerCase().includes(q) ||
+      r.note.toLowerCase().includes(q) ||
+      r.examples.some(e => e.en.toLowerCase().includes(q) || e.ru.toLowerCase().includes(q))
+    );
+    if (!filtered.length) {
+      rulesGrid.innerHTML = '<div class="card"><div class="muted">Ничего не найдено по запросу.</div></div>';
       return;
     }
-    box.innerHTML = scored.map(({ r }) => `
-      <div class="ai-item">
-        <div style="display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;align-items:center;">
-          <b>${r.title}</b>
-          <span class="brand-sub">${grpLabels[r.grp]}</span>
-        </div>
-        <div class="desc" style="margin:0;">${r.desc}</div>
-        <div style="font-size:13.5px;"><b>${r.ex[0][0]}</b> — ${r.ex[0][1]}</div>
-        <div><button class="pill" onclick="focusRuleById('${r.id}')">Подсветить правило</button></div>
-      </div>
-    `).join('');
+    filtered.forEach(r => {
+      const card = document.createElement("div");
+      card.className = "card";
+      const exHtml = r.examples.map(e => {
+        const safeEn = e.en.replace(/"/g, "&quot;");
+        const openCls = allRuOpen ? " open" : "";
+        return `<div class="ex-item"><div><div class="ex-en">${e.en}</div><div class="ex-ru${openCls}" data-ru>${e.ru}</div></div><div style="display:flex;gap:6px;"><button class="mini-btn" type="button" data-say="${safeEn}">🔊</button><button class="mini-btn" type="button" data-toggle-ru>RU</button></div></div>`;
+      }).join("");
+      card.innerHTML = `
+        <div class="card-tag">${r.tag}</div>
+        <div class="card-title">${r.title}</div>
+        <div class="formula">${r.formula}</div>
+        <div class="muted">${r.note}</div>
+        ${exHtml}
+      `;
+      card.querySelectorAll("[data-say]").forEach(b => b.onclick = () => speak(b.dataset.say));
+      card.querySelectorAll("[data-toggle-ru]").forEach(b => {
+        b.onclick = () => b.closest(".ex-item").querySelector("[data-ru]").classList.toggle("open");
+      });
+      rulesGrid.appendChild(card);
+    });
   }
+  document.getElementById("searchInput").oninput = e => renderRules(e.target.value);
+  document.getElementById("toggleAllRuBtn").onclick = () => {
+    allRuOpen = !allRuOpen;
+    renderRules(document.getElementById("searchInput").value);
+  };
+  renderRules();
 
-  document.getElementById('aiAskBtn').onclick = runAiQuery;
-  document.getElementById('aiQuery').addEventListener('keydown', e => { if (e.key === 'Enter') runAiQuery(); });
+  const memesGrid = document.getElementById("memesGrid");
+  MEMES.forEach(m => {
+    const card = document.createElement("div");
+    card.className = "card";
+    card.innerHTML = `
+      <div class="card-tag">${m.tag}</div>
+      <div class="meme-punch">${m.en}</div>
+      <div class="muted">${m.ru}</div>
+      <div><button class="mini-btn" type="button">🔊 Озвучить</button></div>
+    `;
+    card.querySelector("button").onclick = () => speak(m.en);
+    memesGrid.appendChild(card);
+  });
 
-  renderRules('all');
-
-  document.getElementById('memesBento').innerHTML = MEMES.map((m)=>`
-    <div class="tile meme-tile span-6">
-      <div class="comic-pair">
-        <div class="comic-box bad"><div class="comic-lbl">Было</div><div class="comic-txt">${m.bad}</div></div>
-        <div class="comic-box good"><div class="comic-lbl">Как надо</div><div class="comic-txt">${m.good}</div></div>
+  let qIdx = 0, score = 0, answered = false;
+  const quizBox = document.getElementById("quizBox");
+  function renderQuiz() {
+    if (qIdx >= QUIZ.length) {
+      quizBox.innerHTML = `
+        <div class="card-tag">Готово!</div>
+        <div class="card-title">Результат: ${score} из ${QUIZ.length}</div>
+        <div class="muted">Отличная тренировка по уроку 9. Можно пройти тест ещё раз.</div>
+        <div><button class="pill active" id="restartQuiz">Пройти заново</button></div>
+      `;
+      document.getElementById("restartQuiz").onclick = () => { qIdx = 0; score = 0; answered = false; renderQuiz(); };
+      return;
+    }
+    const item = QUIZ[qIdx];
+    answered = false;
+    quizBox.innerHTML = `
+      <div style="display:flex;justify-content:space-between;align-items:center;">
+        <span class="card-tag">Вопрос ${qIdx + 1} из ${QUIZ.length}</span>
+        <span class="muted">Счёт: ${score}</span>
       </div>
-      <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;">
-        <span style="font-size:13.5px;font-weight:700;">${m.note}</span>
-        <button class="speak" data-speak="${m.good.replace(/"/g,'&quot;')}">🔊</button>
+      <div class="card-title">${item.q}</div>
+      <div class="opts">
+        ${item.options.map((o, i) => `<button class="opt" data-i="${i}">${o}</button>`).join("")}
       </div>
-    </div>
-  `).join('');
-
-  function openView(v){
-    document.querySelectorAll('#nav .pill').forEach(x=>x.classList.toggle('active', x.dataset.v===v));
-    document.querySelectorAll('.view').forEach(x=>x.classList.remove('active'));
-    document.getElementById('view-'+v).classList.add('active');
-  }
-  document.querySelectorAll('#nav .pill').forEach(btn=>{ btn.onclick = () => openView(btn.dataset.v); });
-
-  const STATE_KEY = 'eg_lesson9_quiz_v1';
-  let state = { qi: 0, score: 0, answered: [], results: [], userAnswers: [], finished: false };
-  try {
-    const raw = JSON.parse(localStorage.getItem(STATE_KEY));
-    if (raw && Array.isArray(raw.answered)) state = { ...state, ...raw };
-  } catch {}
-
-  function saveState(){ localStorage.setItem(STATE_KEY, JSON.stringify(state)); }
-  function correctText(item){ return item.type === 'mc' ? item.opts[item.ans] : item.type === 'gap' ? item.ans : item.ans.join(' '); }
-
-  function showSummary(){
-    document.getElementById('quizStage').style.display = 'none';
-    const sum = document.getElementById('quizSummary');
-    sum.style.display = 'block';
-    document.getElementById('barFill').style.width = '100%';
-    document.getElementById('qCounter').textContent = `Готово: ${QUESTIONS.length} / ${QUESTIONS.length}`;
-    const pct = Math.round((state.score / QUESTIONS.length) * 100);
-    const mistakes = QUESTIONS.map((q, idx) => ({ q, idx, ok: state.results[idx], yours: state.userAnswers[idx] })).filter(x => x.ok !== true);
-
-    sum.innerHTML = `
-      <div class="summary-box">
-        <div class="sheet-tag">Итог тренировки · Урок 9</div>
-        <div class="score-num">${state.score} / ${QUESTIONS.length}</div>
-        <p class="desc" style="margin:0;">Точность: <b>${pct}%</b>.</p>
-        <div style="display:flex;gap:8px;flex-wrap:wrap;">
-          <button class="pill active" id="sumRestart">Пройти ещё раз</button>
-          <button class="pill" id="sumBack">Вернуться к правилам</button>
-        </div>
-        ${mistakes.length ? `
-          <div style="display:grid;gap:8px;margin-top:4px;">
-            <b>Разбор ошибок и пропусков (${mistakes.length}):</b>
-            ${mistakes.map(m => `
-              <div class="mistake-card">
-                <div><b>${m.idx + 1}. ${m.q.title}</b></div>
-                <div style="font-size:13px;color:var(--warn-ink);">Твой ответ: ${m.yours || 'не отвечено'}</div>
-                <div style="font-size:13px;color:var(--ok-ink);">Правильно: <b>${correctText(m.q)}</b> — ${m.q.why}</div>
-                <div><button class="pill" onclick="jumpToQ(${m.idx})">Открыть вопрос ${m.idx + 1}</button></div>
-              </div>
-            `).join('')}
-          </div>
-        ` : `<div class="desc" style="margin:0;">Ошибок нет — идеально!</div>`}
+      <div class="feedback" id="fb"></div>
+      <div style="display:flex;gap:8px;">
+        <button class="pill" id="nextQ" disabled>Далее →</button>
       </div>
     `;
-    document.getElementById('sumRestart').onclick = resetQuiz;
-    document.getElementById('sumBack').onclick = () => openView('rules');
-  }
-
-  window.jumpToQ = function(idx){ state.qi = idx; state.finished = false; saveState(); renderQ(); };
-  function resetQuiz(){ state = { qi: 0, score: 0, answered: [], results: [], userAnswers: [], finished: false }; saveState(); renderQ(); }
-  function recalcScore(){ state.score = state.results.filter(Boolean).length; }
-
-  function awardCurrent(isCorrect, why, yoursText, fallback){
-    state.answered[state.qi] = true;
-    state.results[state.qi] = Boolean(isCorrect);
-    state.userAnswers[state.qi] = yoursText;
-    recalcScore();
-    saveState();
-
-    const fb = document.getElementById('qFb');
-    fb.className = 'fb show';
-    if (isCorrect) {
-      fb.style.background = 'var(--ok-bg)'; fb.style.color = 'var(--ok-ink)';
-      fb.textContent = 'Верно! ' + why;
-    } else {
-      fb.style.background = 'var(--warn-bg)'; fb.style.color = 'var(--warn-ink)';
-      fb.textContent = (fallback ? fallback + ' ' : 'Без штрафов — ') + why;
-    }
-    renderDots();
-  }
-
-  function renderDots(){
-    document.getElementById('quizDots').innerHTML = QUESTIONS.map((_, i) => {
-      const cls = ['q-dot'];
-      if (i === state.qi) cls.push('current');
-      if (state.answered[i]) cls.push(state.results[i] ? 'ok' : 'bad');
-      return `<button class="${cls.join(' ')}" onclick="jumpToQ(${i})">${i + 1}</button>`;
-    }).join('');
-  }
-
-  function renderQ(){
-    if (state.finished) { showSummary(); return; }
-    document.getElementById('quizSummary').style.display = 'none';
-    document.getElementById('quizStage').style.display = 'block';
-
-    const item = QUESTIONS[state.qi];
-    const shownNum = Math.min(state.qi + 1, QUESTIONS.length);
-    document.getElementById('barFill').style.width = `${(shownNum / QUESTIONS.length) * 100}%`;
-    document.getElementById('qCounter').textContent = `Вопрос ${shownNum} / ${QUESTIONS.length}`;
-    renderDots();
-    document.getElementById('qTitle').textContent = item.title;
-    document.getElementById('qHint').textContent = item.hint;
-    const fb = document.getElementById('qFb'); fb.className = 'fb'; fb.textContent = '';
-    const body = document.getElementById('qBody');
-    let locked = Boolean(state.answered[state.qi]);
-
-    if (item.type === 'mc') {
-      body.innerHTML = `<div class="opts">${item.opts.map((o,i)=>`<button class="opt" data-i="${i}">${o}</button>`).join('')}</div>`;
-      body.querySelectorAll('.opt').forEach(btn=>{
-        btn.onclick = () => {
-          if (locked) return; locked = true;
-          const i = Number(btn.dataset.i);
-          if (i === item.ans) { btn.classList.add('ok'); awardCurrent(true, item.why, item.opts[i]); }
-          else { btn.classList.add('bad'); body.querySelectorAll('.opt')[item.ans].classList.add('ok'); awardCurrent(false, item.why, item.opts[i]); }
-        };
-      });
-      if (locked) {
-        const prev = state.userAnswers[state.qi];
-        body.querySelectorAll('.opt').forEach((btn, i) => {
-          if (i === item.ans) btn.classList.add('ok');
-          else if (btn.textContent === prev) btn.classList.add('bad');
+    quizBox.querySelectorAll(".opt").forEach(btn => {
+      btn.onclick = () => {
+        if (answered) return;
+        answered = true;
+        const i = Number(btn.dataset.i);
+        const ok = i === item.answer;
+        if (ok) score++;
+        quizBox.querySelectorAll(".opt").forEach((b, idx) => {
+          if (idx === item.answer) b.classList.add("ok");
+          else if (idx === i) b.classList.add("bad");
         });
-        fb.className = 'fb show';
-        fb.style.background = state.results[state.qi] ? 'var(--ok-bg)' : 'var(--warn-bg)';
-        fb.style.color = state.results[state.qi] ? 'var(--ok-ink)' : 'var(--warn-ink)';
-        fb.textContent = (state.results[state.qi] ? 'Верно! ' : 'Без штрафов — ') + item.why;
-      }
-    } else if (item.type === 'gap') {
-      const savedVal = state.userAnswers[state.qi] || '';
-      body.innerHTML = `<input class="blank-input" id="gapIn" placeholder="Введи слово..." value="${savedVal.replace(/"/g,'&quot;')}" /> <button class="pill active" id="chkGap">Проверить</button>`;
-      document.getElementById('chkGap').onclick = () => {
-        if (locked) return; locked = true;
-        const val = document.getElementById('gapIn').value.trim();
-        if (val.toLowerCase() === item.ans.toLowerCase()) awardCurrent(true, item.why, val);
-        else awardCurrent(false, item.why, val, `Ответ: ${item.ans}.`);
+        const fb = document.getElementById("fb");
+        fb.textContent = (ok ? "Верно! " : "Не совсем. ") + item.explain;
+        fb.classList.add("show");
+        document.getElementById("nextQ").disabled = false;
       };
-      if (locked) {
-        fb.className = 'fb show';
-        fb.style.background = state.results[state.qi] ? 'var(--ok-bg)' : 'var(--warn-bg)';
-        fb.style.color = state.results[state.qi] ? 'var(--ok-ink)' : 'var(--warn-ink)';
-        fb.textContent = (state.results[state.qi] ? 'Верно! ' : `Ответ: ${item.ans}. `) + item.why;
-      }
-    } else {
-      body.innerHTML = `<div class="words" id="line"></div><div class="words" id="bank"></div><button class="pill" id="chkW">Проверить</button>`;
-      const bank = document.getElementById('bank'), line = document.getElementById('line');
-      item.words.forEach(w=>{
-        const el = document.createElement('button'); el.className = 'w'; el.textContent = w;
-        el.onclick = () => { if (!locked) (el.parentElement === bank ? line : bank).appendChild(el); };
-        bank.appendChild(el);
-      });
-      document.getElementById('chkW').onclick = () => {
-        if (locked) return; locked = true;
-        const got = [...line.children].map(x=>x.textContent);
-        if (JSON.stringify(got) === JSON.stringify(item.ans)) awardCurrent(true, item.why, got.join(' '));
-        else awardCurrent(false, item.why, got.join(' '), `Вариант: ${item.ans.join(' ')}.`);
-      };
-      if (locked) {
-        fb.className = 'fb show';
-        fb.style.background = state.results[state.qi] ? 'var(--ok-bg)' : 'var(--warn-bg)';
-        fb.style.color = state.results[state.qi] ? 'var(--ok-ink)' : 'var(--warn-ink)';
-        fb.textContent = (state.results[state.qi] ? 'Верно! ' : `Вариант: ${item.ans.join(' ')}. `) + item.why;
-      }
-    }
-
-    const qPrev = document.getElementById('qPrev');
-    qPrev.disabled = state.qi === 0;
-    qPrev.onclick = () => { if (state.qi > 0) { state.qi -= 1; saveState(); renderQ(); } };
-
-    const qSpeak = document.getElementById('qSpeak');
-    qSpeak.onclick = () => speakText(item.speak, qSpeak);
-
-    const qNext = document.getElementById('qNext');
-    qNext.textContent = state.qi === QUESTIONS.length - 1 ? 'Показать итог' : 'Следующий вопрос';
-    qNext.onclick = () => {
-      if (state.qi < QUESTIONS.length - 1) { state.qi += 1; saveState(); renderQ(); }
-      else { state.finished = true; saveState(); showSummary(); }
-    };
-    document.getElementById('qReset').onclick = resetQuiz;
+    });
+    document.getElementById("nextQ").onclick = () => { qIdx++; renderQuiz(); };
   }
-  renderQ();
+  renderQuiz();
 </script>
 </body>
 </html>
