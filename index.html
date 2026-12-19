@@ -127,14 +127,6 @@
     html[data-theme="dark"] .bar-wrap { background: rgba(255,255,255,.12); }
     .bar-fill { height: 100%; background: var(--accent); border-radius: 999px; transition: width .25s; }
 
-    .filters { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 12px; }
-    .color-legend { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 16px; align-items: center; }
-    .c-chip {
-      display: inline-flex; align-items: center; gap: 7px;
-      padding: 6px 12px; border-radius: 999px; font-size: 12px; font-weight: 750;
-      color: var(--ink); border: 1px solid var(--line); background: var(--card);
-    }
-    .c-dot { width: 11px; height: 11px; border-radius: 999px; border: 1px solid rgba(0,0,0,.18); }
     .lessons-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; }
 
     .lesson-card {
@@ -204,22 +196,6 @@
   </div>
 
   <div class="sheet">
-    <div class="filters" id="filters">
-      <button class="pill active" data-range="all">Все 120</button>
-      <button class="pill" data-range="1-20">1–20 · Старт А0</button>
-      <button class="pill" data-range="21-40">21–40 · Вопросы</button>
-      <button class="pill" data-range="41-60">41–60 · Прошлое</button>
-      <button class="pill" data-range="61-80">61–80 · Детали</button>
-      <button class="pill" data-range="81-100">81–100 · Живая речь</button>
-      <button class="pill" data-range="101-120">101–120 · Финиш</button>
-    </div>
-    <div class="color-legend" aria-label="Обозначение цветов карточек">
-      <span class="c-chip"><span class="c-dot" style="background:var(--c-rose)"></span>Розовый — старт / база</span>
-      <span class="c-chip"><span class="c-dot" style="background:var(--c-sage)"></span>Мятный — практика / ответы</span>
-      <span class="c-chip"><span class="c-dot" style="background:var(--c-sky)"></span>Небесный — места / детали</span>
-      <span class="c-chip"><span class="c-dot" style="background:var(--c-sand)"></span>Песочный — вопросы / диалоги</span>
-      <span class="c-chip"><span class="c-dot" style="background:var(--c-lav)"></span>Лавандовый — связки / итоги</span>
-    </div>
     <div class="lessons-grid" id="grid"></div>
   </div>
 </div>
@@ -285,14 +261,6 @@
   setTheme(savedTheme);
   document.getElementById('themeBtn').onclick = () => setTheme(root.dataset.theme === 'dark' ? 'light' : 'dark');
 
-  let activeRange = 'all';
-
-  function inRange(n, range) {
-    if (range === 'all') return true;
-    const [a, b] = range.split('-').map(Number);
-    return n >= a && n <= b;
-  }
-
   function updateStats() {
     const count = READY_LESSONS.size;
     document.getElementById('readyCount').textContent = `${count} / ${TOTAL_LESSONS}`;
@@ -305,39 +273,37 @@
     grid.innerHTML = '';
 
     for (let n = 1; n <= TOTAL_LESSONS; n++) {
-      if (!inRange(n, activeRange)) continue;
-
       const ready = READY_LESSONS.has(n);
-      const meta = LESSON_META[n] || {
-        title: `Урок ${n}`,
-        desc: 'Скоро добавим разбор правил, мемы, озвучку и тест.'
-      };
-
       const el = document.createElement(ready ? 'a' : 'div');
       el.className = `lesson-card ${ready ? 'ready' : 'soon'}`;
-      el.style.setProperty('--card-bg', PALETTES[(n - 1) % PALETTES.length]);
-      if (ready) el.href = `lesson-${n}.html`;
 
-      el.innerHTML = `
-        <div class="card-top">
-          <span class="lesson-num">${n}</span>
-          <span class="badge ${ready ? 'ready' : 'soon'}">${ready ? 'Открыт' : 'Скоро'}</span>
-        </div>
-        <div class="lesson-title">${meta.title}</div>
-        <div class="lesson-desc">${meta.desc}</div>
-      `;
+      if (ready) {
+        const meta = LESSON_META[n] || {
+          title: `Урок ${n}`,
+          desc: 'Разбор правил, мемы, озвучка и тест.'
+        };
+        el.style.setProperty('--card-bg', PALETTES[(n - 1) % PALETTES.length]);
+        el.href = `lesson-${n}.html`;
+        el.innerHTML = `
+          <div class="card-top">
+            <span class="lesson-num">${n}</span>
+            <span class="badge ready">Открыт</span>
+          </div>
+          <div class="lesson-title">${meta.title}</div>
+          <div class="lesson-desc">${meta.desc}</div>
+        `;
+      } else {
+        el.style.setProperty('--card-bg', 'var(--card)');
+        el.innerHTML = `
+          <div class="card-top">
+            <span class="lesson-num">${n}</span>
+            <span class="badge soon">Скоро</span>
+          </div>
+        `;
+      }
       grid.appendChild(el);
     }
   }
-
-  document.querySelectorAll('#filters .pill').forEach(btn => {
-    btn.onclick = () => {
-      document.querySelectorAll('#filters .pill').forEach(x => x.classList.remove('active'));
-      btn.classList.add('active');
-      activeRange = btn.dataset.range;
-      renderGrid();
-    };
-  });
 
   // Мягкая автопроверка файлов lesson-N.html на хостинге (если нужно подхватить новые файлы)
   async function probeNewLessons() {
