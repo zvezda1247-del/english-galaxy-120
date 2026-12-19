@@ -1,4 +1,4 @@
-code = r'''<!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="ru">
 <head>
   <meta charset="UTF-8" />
@@ -181,19 +181,19 @@ code = r'''<!DOCTYPE html>
     details.ts summary { cursor: pointer; font-size: 12px; color: var(--muted); font-weight: 700; }
     details.ts a { display: inline-block; margin-top: 5px; font-size: 12px; color: var(--accent); font-weight: 700; text-decoration: none; }
 
-    /* Яркие контрастные мемы */
+    /* Мемы: белая/тёмная карточка с обводкой, внутри розовый и зелёный */
     .meme-tile {
-      border-radius: 22px; padding: 18px; border: 1.5px solid var(--line);
-      display: grid; gap: 10px;
+      background: var(--card);
+      border-radius: 22px;
+      padding: 18px;
+      border: 1.5px solid var(--line);
+      display: grid;
+      gap: 10px;
     }
-    .meme-v0 { background: linear-gradient(145deg, #f6d5de, #f9e8ee); }
-    .meme-v1 { background: linear-gradient(145deg, #cde8dc, #e5f4ed); }
-    .meme-v2 { background: linear-gradient(145deg, #d6dcf5, #eceffb); }
-    .meme-v3 { background: linear-gradient(145deg, #f7dec4, #fbf0e3); }
-    html[data-theme="dark"] .meme-v0 { background: linear-gradient(145deg, #69384a, #422532); }
-    html[data-theme="dark"] .meme-v1 { background: linear-gradient(145deg, #275647, #1b362e); }
-    html[data-theme="dark"] .meme-v2 { background: linear-gradient(145deg, #374370, #252c4a); }
-    html[data-theme="dark"] .meme-v3 { background: linear-gradient(145deg, #6b472b, #422d1e); }
+    html[data-theme="dark"] .meme-tile {
+      background: var(--card);
+      border-color: rgba(236, 236, 239, 0.16);
+    }
 
     .comic-pair { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
     .comic-box { border-radius: 16px; padding: 14px; border: 1px solid rgba(0,0,0,.08); }
@@ -203,7 +203,6 @@ code = r'''<!DOCTYPE html>
     html[data-theme="dark"] .comic-box.good { background: #1e523a; color: #c8f7de; border-color: rgba(255,255,255,.12); }
     .comic-lbl { font-size: 11px; font-weight: 900; text-transform: uppercase; letter-spacing: .06em; opacity: .82; }
     .comic-txt { font-size: 15px; font-weight: 850; margin-top: 5px; }
-
     .bar-wrap { height: 8px; background: var(--line); border-radius: 999px; overflow: hidden; margin-bottom: 14px; }
     .bar-fill { height: 100%; width: 3.3%; background: var(--accent); transition: width .25s; }
 
@@ -279,9 +278,6 @@ code = r'''<!DOCTYPE html>
 
   <section class="view active" id="view-rules">
     <div class="sheet">
-      <div class="notice">
-        Для видео Урока 2 на YouTube сейчас нет субтитров/транскрипта, поэтому карточки собраны как опорный конспект-тренажёр по логике 2-го урока (отрицания <b>don't</b>, вопросы <b>do</b>, <b>he/she/it + -s</b> и <b>does/doesn't</b>).
-      </div>
       <div class="bento">
         <div class="tile accent span-4">
           <div class="big-num">DO / DOES</div>
@@ -343,7 +339,7 @@ code = r'''<!DOCTYPE html>
 
   <section class="view" id="view-memes">
     <div class="sheet">
-      <div class="sheet-head"><span class="sheet-tag">Мемы и приколы урока 2</span><span class="brand-sub">Яркие карточки в обеих темах</span></div>
+      <div class="sheet-head"><span class="sheet-tag">Мемы и приколы урока 2</span><span class="brand-sub">Было / Как надо</span></div>
       <div class="bento" id="memesBento"></div>
     </div>
   </section>
@@ -596,7 +592,7 @@ code = r'''<!DOCTYPE html>
   renderRules('all');
 
   document.getElementById('memesBento').innerHTML = MEMES.map((m,i)=>`
-    <div class="tile meme-tile meme-v${i % 4} span-6">
+    <div class="tile meme-tile span-6">
       <div class="comic-pair">
         <div class="comic-box bad"><div class="comic-lbl">Было</div><div class="comic-txt">${m.bad}</div></div>
         <div class="comic-box good"><div class="comic-lbl">Как надо</div><div class="comic-txt">${m.good}</div></div>
@@ -787,9 +783,3 @@ code = r'''<!DOCTYPE html>
 </script>
 </body>
 </html>
-'''
-
-with open("lesson-2.html", "w", encoding="utf-8") as f:
-    f.write(code)
-
-print("Written lesson-2.html, bytes:", len(code.encode("utf-8")))
