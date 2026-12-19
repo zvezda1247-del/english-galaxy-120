@@ -16,7 +16,7 @@ index_html = r'''<!DOCTYPE html>
       --muted: #6b6e76;
       --accent: #b86b77;
       --accent-soft: rgba(184, 107, 119, 0.14);
-      --line: rgba(35, 36, 40, 0.09);
+      --line: rgba(35, 36, 40, 0.1);
       --ok-bg: #dceee3;
       --ok-ink: #1d5236;
       --glow: rgba(184, 107, 119, 0.34);
@@ -47,10 +47,10 @@ index_html = r'''<!DOCTYPE html>
         radial-gradient(circle at 88% 30%, var(--aura-c), transparent 44%),
         radial-gradient(circle at 55% 92%, var(--aura-b), transparent 48%),
         var(--outer);
-      padding: 24px 16px 72px;
+      padding: 24px 16px 64px;
       transition: background .3s, color .25s;
     }
-    .page { max-width: 1100px; margin: 0 auto; display: grid; gap: 18px; }
+    .page { max-width: 1120px; margin: 0 auto; display: grid; gap: 18px; }
     .topbar {
       background: color-mix(in srgb, var(--sheet) 92%, transparent);
       backdrop-filter: blur(10px);
@@ -60,8 +60,6 @@ index_html = r'''<!DOCTYPE html>
     }
     html[data-theme="dark"] .topbar { box-shadow: 0 20px 50px rgba(0,0,0,.35); }
     .brand-title { font-weight: 850; font-size: 21px; letter-spacing: -.02em; }
-    .brand-sub { font-size: 13px; color: var(--muted); }
-    .controls { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
     .pill {
       border: 1px solid var(--line); background: var(--card); color: var(--ink);
       padding: 8px 14px; border-radius: 999px; font-size: 13px; font-weight: 700; cursor: pointer;
@@ -75,9 +73,6 @@ index_html = r'''<!DOCTYPE html>
       box-shadow: 0 18px 45px rgba(0,0,0,.07);
     }
     html[data-theme="dark"] .sheet { box-shadow: 0 22px 55px rgba(0,0,0,.34); }
-    .stats-row { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; justify-content: space-between; margin-bottom: 14px; }
-    .progress-wrap { flex: 1 1 260px; height: 10px; border-radius: 999px; background: var(--line); overflow: hidden; }
-    .progress-fill { height: 100%; width: 0%; background: var(--accent); transition: width .3s; }
 
     .toolbar { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin-bottom: 16px; }
     .search-in {
@@ -88,23 +83,21 @@ index_html = r'''<!DOCTYPE html>
 
     .grid {
       display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(128px, 1fr));
-      gap: 10px;
+      grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));
+      gap: 12px;
     }
     .card {
-      position: relative;
-      display: flex; flex-direction: column; justify-content: space-between; gap: 6px;
-      min-height: 92px; padding: 12px; border-radius: 18px;
+      display: flex; flex-direction: column; justify-content: space-between; gap: 8px;
+      min-height: 122px; padding: 16px; border-radius: 22px;
       background: var(--card); border: 1.5px solid var(--line);
       color: var(--ink); text-decoration: none;
       transition: transform .15s, box-shadow .2s, border-color .2s;
     }
     .card:hover { transform: translateY(-2px); }
-    .card.is-locked { opacity: .55; cursor: default; }
+    .card.is-locked { opacity: .52; cursor: default; }
     .card.is-locked:hover { transform: none; }
     .card.is-ready {
       opacity: 1;
-      background: linear-gradient(155deg, var(--card), color-mix(in srgb, var(--accent) 18%, var(--card)));
       border-color: var(--accent);
       box-shadow: 0 0 0 2px var(--accent-soft), 0 10px 24px var(--glow);
     }
@@ -112,69 +105,62 @@ index_html = r'''<!DOCTYPE html>
       border-color: #2f855a;
       box-shadow: 0 0 0 2px rgba(47, 133, 90, 0.22), 0 10px 22px rgba(47, 133, 90, 0.16);
     }
-    .num { font-size: 18px; font-weight: 900; letter-spacing: -.02em; }
-    .lbl { font-size: 11.5px; font-weight: 700; color: var(--muted); }
+    .card-top { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
+    .num { font-size: 13px; font-weight: 900; letter-spacing: .04em; text-transform: uppercase; color: var(--accent); }
+    .title { font-size: 16px; font-weight: 850; line-height: 1.25; }
+    .topic { font-size: 12.5px; color: var(--muted); line-height: 1.35; }
     .badge {
-      align-self: flex-start; font-size: 10.5px; font-weight: 800;
-      padding: 2px 8px; border-radius: 999px; background: var(--line); color: var(--muted);
+      font-size: 10.5px; font-weight: 800;
+      padding: 3px 9px; border-radius: 999px; background: var(--line); color: var(--muted);
     }
     .card.is-ready .badge { background: var(--accent); color: #fff; }
     html[data-theme="dark"] .card.is-ready .badge { color: #17181c; }
     .card.is-done .badge { background: var(--ok-bg); color: var(--ok-ink); }
-
-    .hint-box {
-      margin-top: 16px; padding: 12px 14px; border-radius: 16px;
-      background: var(--card); border: 1px dashed var(--line); font-size: 12.5px; color: var(--muted);
-    }
   </style>
 </head>
 <body>
 <div class="page">
   <div class="topbar">
-    <div>
-      <div class="brand-title">English Galaxy · 120 уроков</div>
-      <div class="brand-sub" id="statusSub">Автоопределение готовых файлов lesson-N.html</div>
-    </div>
+    <div class="brand-title">English Galaxy · 120 уроков</div>
     <div class="controls">
-      <button class="pill" id="rescanBtn">↻ Перепроверить файлы</button>
       <button class="pill" id="themeBtn">Тема</button>
     </div>
   </div>
 
   <div class="sheet">
-    <div class="stats-row">
-      <div><b id="readyCount">0</b> / 120 уроков готово · <b id="doneCount">0</b> пройдено тестов</div>
-      <div class="progress-wrap"><div class="progress-fill" id="progressFill"></div></div>
-    </div>
-
     <div class="toolbar">
       <button class="pill active" data-filter="all">Все 120</button>
-      <button class="pill" data-filter="ready">Готовые</button>
+      <button class="pill" data-filter="ready">Открытые</button>
       <button class="pill" data-filter="done">Пройденные</button>
-      <button class="pill" data-filter="locked">Ещё не добавлены</button>
-      <input class="search-in" id="searchIn" type="search" placeholder="Поиск по номеру урока (например: 2, 15)..." />
+      <input class="search-in" id="searchIn" type="search" placeholder="Поиск по номеру или теме..." />
     </div>
-
     <div class="grid" id="grid"></div>
-
-    <div class="hint-box">
-      <b>Как работает автодобавление:</b> при загрузке главной страницы скрипт проверяет наличие файлов <code>lesson-1.html</code> … <code>lesson-120.html</code> (через <code>HEAD</code>/<code>GET</code>) и считывает прогресс тестов из <code>localStorage</code>. Если файл уже лежит рядом с <code>index.html</code> — плашка сама загорается и становится кликабельной.
-      <br /><b>Важно:</b> при открытии через <code>file://</code> браузер может блокировать проверку файлов — запускай через локальный сервер (например, VS Code Live Server или <code>python -m http.server</code>). Если нужно принудительно отметить урок в браузере, используй <code>localStorage.setItem('eg_manual_lessons', JSON.stringify([1,2]))</code>.
-    </div>
   </div>
 </div>
 
 <script>
+  // Список готовых уроков: просто дописывай номер и тему при добавлении нового файла lesson-N.html
+  const READY_LESSONS = {
+    1: { title: 'Урок 1', topic: 'Базовые фразы, I am / I live / I can, рассказ в конце урока' },
+    2: { title: 'Урок 2', topic: "Отрицания don't / doesn't, вопросы do / does, he/she/it + -s" }
+  };
+
+  const TOPICS_FALLBACK = [
+    'Настоящее время и порядок слов',
+    'Вопросы и отрицания в речи',
+    'Местоимения и притяжательные формы',
+    'Частые глаголы и устойчивые связки',
+    'Прошедшее время: факты и истории',
+    'Будущее время и планы',
+    'Модальные глаголы и просьбы',
+    'Предлоги места, времени и направления',
+    'Сравнение и степени прилагательных',
+    'Разговорная практика и аудирование'
+  ];
+
   const TOTAL = 120;
   let currentFilter = 'all';
   let searchQuery = '';
-  let lessons = Array.from({ length: TOTAL }, (_, i) => ({
-    n: i + 1,
-    href: `lesson-${i + 1}.html`,
-    exists: false,
-    score: null,
-    total: 30
-  }));
 
   const root = document.documentElement;
   const savedTheme = localStorage.getItem('eg_bento_theme') || (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
@@ -194,8 +180,7 @@ index_html = r'''<!DOCTYPE html>
         if (raw && Array.isArray(raw.results)) {
           const answeredCount = raw.answered ? raw.answered.filter(Boolean).length : raw.results.length;
           if (answeredCount > 0 || raw.finished) {
-            const score = raw.results.filter(Boolean).length;
-            return { score, total: 30, finished: Boolean(raw.finished) };
+            return { score: raw.results.filter(Boolean).length, finished: Boolean(raw.finished) };
           }
         }
       } catch {}
@@ -203,65 +188,30 @@ index_html = r'''<!DOCTYPE html>
     return null;
   }
 
-  function getManualLessons() {
-    try {
-      const arr = JSON.parse(localStorage.getItem('eg_manual_lessons') || '[]');
-      return new Set(Array.isArray(arr) ? arr.map(Number) : []);
-    } catch { return new Set(); }
-  }
-
-  async function checkFileExists(href) {
-    if (location.protocol === 'file:') return false;
-    try {
-      let res = await fetch(href, { method: 'HEAD', cache: 'no-store' });
-      if (res.ok) return true;
-      if (res.status === 405) {
-        res = await fetch(href, { method: 'GET', cache: 'no-store' });
-        return res.ok;
-      }
-      return false;
-    } catch {
-      return false;
-    }
-  }
-
-  async function scanLessons() {
-    const manual = getManualLessons();
-    const batchSize = 20;
-    for (let start = 0; start < TOTAL; start += batchSize) {
-      const slice = lessons.slice(start, start + batchSize);
-      await Promise.all(slice.map(async (item) => {
-        const prog = readQuizProgress(item.n);
-        item.score = prog ? prog.score : null;
-        item.finished = prog ? prog.finished : false;
-        const found = await checkFileExists(item.href);
-        item.exists = found || manual.has(item.n) || prog !== null;
-      }));
-    }
-    updateStats();
-    renderGrid();
-  }
-
-  function updateStats() {
-    const ready = lessons.filter(x => x.exists).length;
-    const done = lessons.filter(x => x.finished || (x.score !== null && x.score >= 24)).length;
-    document.getElementById('readyCount').textContent = ready;
-    document.getElementById('doneCount').textContent = done;
-    document.getElementById('progressFill').style.width = `${(ready / TOTAL) * 100}%`;
-    document.getElementById('statusSub').textContent = location.protocol === 'file:'
-      ? 'Режим file:// — запусти локальный сервер для автопроверки файлов'
-      : `Автопроверка активна · найдено файлов: ${ready}`;
-  }
+  const lessons = Array.from({ length: TOTAL }, (_, i) => {
+    const n = i + 1;
+    const readyInfo = READY_LESSONS[n];
+    const prog = readQuizProgress(n);
+    return {
+      n,
+      href: `lesson-${n}.html`,
+      ready: Boolean(readyInfo),
+      title: readyInfo ? readyInfo.title : `Урок ${n}`,
+      topic: readyInfo ? readyInfo.topic : TOPICS_FALLBACK[i % TOPICS_FALLBACK.length],
+      score: prog ? prog.score : null,
+      finished: prog ? prog.finished : false
+    };
+  });
 
   function renderGrid() {
     const grid = document.getElementById('grid');
     const q = searchQuery.trim().toLowerCase();
+
     const filtered = lessons.filter(item => {
       const isDone = item.finished || (item.score !== null && item.score >= 24);
-      if (currentFilter === 'ready' && !item.exists) return false;
+      if (currentFilter === 'ready' && !item.ready) return false;
       if (currentFilter === 'done' && !isDone) return false;
-      if (currentFilter === 'locked' && item.exists) return false;
-      if (q && !String(item.n).includes(q) && !`урок ${item.n}`.includes(q)) return false;
+      if (q && !`${item.n} ${item.title} ${item.topic}`.toLowerCase().includes(q)) return false;
       return true;
     });
 
@@ -269,21 +219,25 @@ index_html = r'''<!DOCTYPE html>
       const isDone = item.finished || (item.score !== null && item.score >= 24);
       const cls = ['card'];
       if (isDone) cls.push('is-done');
-      else if (item.exists) cls.push('is-ready');
+      else if (item.ready) cls.push('is-ready');
       else cls.push('is-locked');
 
       const badge = isDone
         ? (item.score !== null ? `${item.score}/30` : 'Пройден')
-        : (item.exists ? 'Открыт' : 'Скоро');
+        : (item.ready ? 'Открыт' : 'Скоро');
 
-      const tag = item.exists ? 'a' : 'div';
-      const hrefAttr = item.exists ? ` href="${item.href}"` : '';
+      const tag = item.ready ? 'a' : 'div';
+      const hrefAttr = item.ready ? ` href="${item.href}"` : '';
+
       return `
         <${tag} class="${cls.join(' ')}"${hrefAttr}>
-          <span class="badge">${badge}</span>
+          <div class="card-top">
+            <span class="num">#${String(item.n).padStart(2, '0')}</span>
+            <span class="badge">${badge}</span>
+          </div>
           <div>
-            <div class="num">${String(item.n).padStart(2, '0')}</div>
-            <div class="lbl">Урок ${item.n}</div>
+            <div class="title">${item.title}</div>
+            <div class="topic">${item.topic}</div>
           </div>
         </${tag}>
       `;
@@ -304,10 +258,7 @@ index_html = r'''<!DOCTYPE html>
     renderGrid();
   });
 
-  document.getElementById('rescanBtn').onclick = () => scanLessons();
-
   renderGrid();
-  scanLessons();
 </script>
 </body>
 </html>
@@ -316,4 +267,4 @@ index_html = r'''<!DOCTYPE html>
 with open("index.html", "w", encoding="utf-8") as f:
     f.write(index_html)
 
-print("Written index.html, bytes:", len(index_html.encode("utf-8")))
+print("Written clean index.html, bytes:", len(index_html.encode("utf-8")))
